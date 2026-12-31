@@ -3,668 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Truuser - Tu identidad, tu control | Identity Verification Wallet</title>
-    <meta name="description" content="Truuser es el wallet de identidad digital que devuelve el control a los usuarios. Verificacion unica, login por atributos, maxima privacidad.">
+    <title>Truuser · Tu identidad verificada, tu control</title>
+    <meta name="description" content="Truuser es un proveedor de identidad OpenID Connect: verificas tu identidad una vez y entras en cada plataforma compartiendo solo lo que tú eliges, como que eres mayor de edad.">
     <link rel="icon" type="image/png" href="img/truuser-logo-only.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        :root{--color-bg:#fafbff;--color-bg-alt:#f5f7fa;--color-card:#fff;--color-text:#1a1a2e;--color-text-light:#64748b;--color-brand:#ffb54c;--color-brand-dark:#f5a623;--color-brand-light:#fff3e0;--color-success:#10b981;--color-border:#e2e8f0;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);--shadow-xl:0 20px 25px -5px rgba(0,0,0,.1);--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:9999px;--transition:all .3s ease}
+        @font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2')}
+        @font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:300 700;src:url(fonts/space-grotesk-latin-wght-normal.woff2) format('woff2')}
+        :root{--color-bg:#fafbff;--color-bg-alt:#f5f7fa;--color-card:#fff;--color-text:#1a1a2e;--color-text-light:#52607a;--color-brand:#ffb54c;--color-brand-dark:#f5a623;--color-brand-light:#fff3e0;--color-success:#0f8a63;--color-border:#e2e8f0;--shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,.1);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);--shadow-xl:0 20px 25px -5px rgba(0,0,0,.1);--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:9999px;--transition:all .3s ease}
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-        html{scroll-behavior:smooth}
-        body{font-family:'Inter',sans-serif;background:var(--color-bg);color:var(--color-text);line-height:1.6}
-        h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;font-weight:700;line-height:1.2}
+        html{scroll-behavior:smooth;scroll-padding-top:80px}
+        @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none !important;animation:none !important}}
+        body{font-family:'Inter',system-ui,sans-serif;background:var(--color-bg);color:var(--color-text);line-height:1.6;overflow-wrap:break-word}
+        h1,h2,h3,h4{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:700;line-height:1.2}
         a{color:inherit;text-decoration:none}
+        a:focus-visible,button:focus-visible,summary:focus-visible,figure:focus-visible{outline:3px solid var(--color-text);outline-offset:3px;border-radius:6px}
         img{max-width:100%;height:auto;display:block}
+        .skip-link{position:absolute;left:16px;top:-60px;z-index:2000;background:var(--color-text);color:#fff;padding:10px 16px;border-radius:var(--radius-sm)}
+        .skip-link:focus{top:12px}
         .container{max-width:1200px;margin:0 auto;padding:0 24px}
-        .section{padding:100px 0}
-        .text-gradient{background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;font-size:16px;font-weight:600;border-radius:var(--radius-full);border:none;cursor:pointer;transition:var(--transition)}
+        .section{padding:96px 0}
+        .text-gradient{color:#b86e00}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;font-size:16px;font-weight:600;border-radius:var(--radius-full);border:none;cursor:pointer;transition:var(--transition);text-align:center}
         .btn-primary{background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);color:var(--color-text);box-shadow:var(--shadow-md),0 4px 14px rgba(255,181,76,.4)}
         .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg),0 6px 20px rgba(255,181,76,.5)}
         .btn-secondary{background:var(--color-card);color:var(--color-text);border:2px solid var(--color-border)}
         .btn-secondary:hover{border-color:var(--color-brand);background:var(--color-brand-light)}
-        .section-header{max-width:700px;margin:0 auto 60px;text-align:center}
-        .section-header h2{font-size:clamp(32px,5vw,48px);margin-bottom:20px}
+        .section-header{max-width:720px;margin:0 auto 56px;text-align:center}
+        .section-header h2{font-size:clamp(30px,5vw,46px);margin-bottom:20px}
         .section-header p{font-size:18px;color:var(--color-text-light)}
         .nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-border)}
-        .nav-container{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1200px;margin:0 auto}
-        .nav-logo img{height:32px}
-        .nav-links{display:none;align-items:center;gap:32px}
+        .nav-container{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;max-width:1200px;margin:0 auto}
+        .nav-logo img{height:32px;width:auto}
+        .nav-links{display:none;align-items:center;gap:28px}
         .nav-links a{font-weight:500;color:var(--color-text-light);transition:var(--transition)}
-        .nav-links a:hover{color:var(--color-brand-dark)}
-        .nav-actions{display:flex;align-items:center;gap:16px}
-        .lang-toggle{padding:8px 12px;background:var(--color-bg-alt);border-radius:var(--radius-full);font-size:14px;font-weight:600;cursor:pointer;border:none}
+        .nav-links a:hover{color:var(--color-text)}
+        .nav-actions{display:flex;align-items:center;gap:12px}
+        .lang-toggle{padding:8px 12px;background:var(--color-bg-alt);border-radius:var(--radius-full);font-size:14px;font-weight:600;cursor:pointer;border:none;color:var(--color-text)}
         .lang-toggle:hover{background:var(--color-brand-light)}
         .nav-cta{display:none}
-        .mobile-menu-btn{display:flex;flex-direction:column;gap:5px;padding:8px;background:none;border:none;cursor:pointer}
+        .mobile-menu-btn{display:flex;flex-direction:column;gap:5px;padding:10px;background:none;border:none;cursor:pointer}
         .mobile-menu-btn span{display:block;width:24px;height:2px;background:var(--color-text)}
-        @media(min-width:768px){.nav-links{display:flex}.nav-cta{display:inline-flex}.mobile-menu-btn{display:none}}
-        .mobile-menu{display:none;position:fixed;top:65px;left:0;right:0;background:var(--color-card);padding:24px;border-bottom:1px solid var(--color-border);box-shadow:var(--shadow-lg)}
+        @media(min-width:900px){.nav-links{display:flex}.nav-cta{display:inline-flex}.mobile-menu-btn{display:none}}
+        .mobile-menu{display:none;padding:8px 24px 20px;border-top:1px solid var(--color-border);background:var(--color-card)}
         .mobile-menu.active{display:block}
         .mobile-menu a{display:block;padding:12px 0;font-weight:500;border-bottom:1px solid var(--color-border)}
-        .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:80px;background:linear-gradient(135deg,var(--color-bg) 0%,var(--color-brand-light) 100%);overflow:hidden}
+        .hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:120px 0 72px;background:linear-gradient(135deg,var(--color-bg) 0%,var(--color-brand-light) 100%);overflow:hidden}
         .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:80%;height:150%;background:radial-gradient(circle,rgba(255,181,76,.15) 0%,transparent 70%)}
-        .hero-container{display:grid;grid-template-columns:1fr;gap:60px;align-items:center;position:relative;z-index:1}
+        .hero-container{display:grid;grid-template-columns:1fr;gap:56px;align-items:center;position:relative;z-index:1}
         .hero-content{text-align:center}
         .hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:14px;font-weight:500;margin-bottom:24px;box-shadow:var(--shadow-sm)}
         .hero-badge-dot{width:8px;height:8px;background:var(--color-success);border-radius:50%;animation:pulse 2s infinite}
         @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
-        .hero h1{font-size:clamp(40px,8vw,72px);margin-bottom:24px;letter-spacing:-.02em}
-        .hero-subtitle{font-size:clamp(18px,3vw,22px);color:var(--color-text-light);max-width:600px;margin:0 auto 40px}
+        .hero h1{font-size:clamp(38px,8vw,68px);margin-bottom:24px;letter-spacing:-.02em}
+        .hero-subtitle{font-size:clamp(18px,3vw,21px);color:var(--color-text-light);max-width:600px;margin:0 auto 36px}
         .hero-cta-buttons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-        .hero-trust{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:48px;padding-top:48px;border-top:1px solid var(--color-border)}
+        .hero-trust{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:center;margin-top:44px;padding-top:36px;border-top:1px solid var(--color-border);list-style:none}
         .trust-item{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--color-text-light)}
-        .trust-item svg{width:20px;height:20px;color:var(--color-success)}
+        .trust-item svg{width:20px;height:20px;color:var(--color-success);flex-shrink:0}
         .hero-image{display:none}
-        @media(min-width:1024px){.hero-container{grid-template-columns:1fr 1fr}.hero-content{text-align:left}.hero-subtitle{margin:0 0 40px}.hero-cta-buttons{justify-content:flex-start}.hero-trust{justify-content:flex-start}.hero-image{display:block;position:relative}.hero-image img{border-radius:var(--radius-xl);box-shadow:var(--shadow-xl)}.hero-image::before{content:'';position:absolute;top:-20px;right:-20px;width:100%;height:100%;background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);border-radius:var(--radius-xl);z-index:-1}}
+        @media(min-width:1024px){.hero-container{grid-template-columns:1fr 1fr}.hero-content{text-align:left}.hero-subtitle{margin:0 0 36px}.hero-cta-buttons{justify-content:flex-start}.hero-trust{justify-content:flex-start}.hero-image{display:block;position:relative}.hero-image img{border-radius:var(--radius-xl);box-shadow:var(--shadow-xl)}.hero-image::before{content:'';position:absolute;top:-20px;right:-20px;width:100%;height:100%;background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);border-radius:var(--radius-xl);z-index:-1}}
         .problem{background:linear-gradient(180deg,var(--color-card) 0%,var(--color-bg) 100%)}
-        .problem-grid{display:grid;grid-template-columns:1fr;gap:24px}
-        .problem-card{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:32px;transition:var(--transition)}
-        .problem-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-        .problem-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#fee2e2;border-radius:var(--radius-md);font-size:24px;margin-bottom:20px}
-        .problem-card h3{font-size:20px;margin-bottom:12px}
-        .problem-card p{color:var(--color-text-light);font-size:15px}
-        @media(min-width:768px){.problem-grid{grid-template-columns:repeat(2,1fr)}}
-        @media(min-width:1024px){.problem-grid{grid-template-columns:repeat(4,1fr)}}
+        .card-grid{display:grid;grid-template-columns:1fr;gap:24px;list-style:none}
+        .card{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:30px;transition:var(--transition)}
+        .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+        .card-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--color-brand-light);border-radius:var(--radius-md);font-size:24px;margin-bottom:20px}
+        .problem .card-icon{background:#fee2e2}
+        .card h3{font-size:20px;margin-bottom:12px}
+        .card p{color:var(--color-text-light);font-size:15px}
+        @media(min-width:640px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+        @media(min-width:1024px){.card-grid.cols-4{grid-template-columns:repeat(4,1fr)}.card-grid.cols-3{grid-template-columns:repeat(3,1fr)}}
         .solution{background:var(--color-bg)}
-        .solution-content{display:grid;grid-template-columns:1fr;gap:60px;align-items:center}
-        .solution-text h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
+        .solution-content{display:grid;grid-template-columns:1fr;gap:56px;align-items:center}
+        .solution-text h2{font-size:clamp(30px,5vw,46px);margin-bottom:24px}
         .solution-text>p{font-size:18px;color:var(--color-text-light);margin-bottom:32px}
-        .solution-features{display:flex;flex-direction:column;gap:20px}
-        .solution-feature{display:flex;gap:16px;align-items:flex-start}
-        .solution-feature-icon{width:48px;height:48px;min-width:48px;display:flex;align-items:center;justify-content:center;background:var(--color-brand-light);border-radius:var(--radius-md);font-size:20px}
-        .solution-feature h4{font-size:18px;margin-bottom:4px}
-        .solution-feature p{font-size:15px;color:var(--color-text-light);margin:0}
+        .feature-list{display:flex;flex-direction:column;gap:20px;list-style:none}
+        .feature{display:flex;gap:16px;align-items:flex-start}
+        .feature-icon{width:48px;height:48px;min-width:48px;display:flex;align-items:center;justify-content:center;background:var(--color-brand-light);border-radius:var(--radius-md);font-size:20px}
+        .feature h3{font-size:18px;margin-bottom:4px}
+        .feature p{font-size:15px;color:var(--color-text-light);margin:0}
         .solution-image img{border-radius:var(--radius-xl);box-shadow:var(--shadow-xl)}
         @media(min-width:1024px){.solution-content{grid-template-columns:1fr 1fr}}
         .benefits{background:var(--color-card)}
-        .benefits-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:48px;flex-wrap:wrap}
-        .tab-btn{padding:14px 28px;background:var(--color-bg);border:2px solid var(--color-border);border-radius:var(--radius-full);font-size:16px;font-weight:600;cursor:pointer;transition:var(--transition)}
-        .tab-btn:hover{border-color:var(--color-brand)}
-        .tab-btn.active{background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);border-color:var(--color-brand)}
-        .tab-content{display:none}
-        .tab-content.active{display:block;animation:fadeIn .5s ease}
-        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-        .benefits-grid{display:grid;grid-template-columns:1fr;gap:24px}
-        .benefit-card{background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:32px;transition:var(--transition)}
-        .benefit-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--color-brand)}
-        .benefit-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--color-brand-light);border-radius:var(--radius-md);font-size:24px;margin-bottom:20px}
-        .benefit-card h3{font-size:20px;margin-bottom:12px}
-        .benefit-card p{color:var(--color-text-light);font-size:15px}
-        @media(min-width:768px){.benefits-grid{grid-template-columns:repeat(2,1fr)}}
-        @media(min-width:1024px){.benefits-grid{grid-template-columns:repeat(3,1fr)}}
+        .benefits-cols{display:grid;grid-template-columns:1fr;gap:40px}
+        .benefits-cols h3.col-title{font-size:24px;margin-bottom:20px}
+        .benefits .card{background:var(--color-bg)}
+        @media(min-width:1024px){.benefits-cols{grid-template-columns:1fr 1fr}}
         .how-it-works{background:linear-gradient(180deg,var(--color-bg) 0%,var(--color-card) 100%)}
-        .steps{display:grid;grid-template-columns:1fr;gap:40px}
+        .steps{display:grid;grid-template-columns:1fr;gap:40px;list-style:none}
         .step{display:flex;gap:24px;align-items:flex-start}
         .step-number{width:64px;height:64px;min-width:64px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);border-radius:50%;font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;box-shadow:var(--shadow-md),0 4px 14px rgba(255,181,76,.4)}
-        .step-content h3{font-size:24px;margin-bottom:12px}
-        .step-content p{color:var(--color-text-light);font-size:16px}
-        @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr);gap:60px}.step{flex-direction:column;text-align:center;align-items:center}}
-        .differentiators{background:var(--color-card)}
-        .diff-grid{display:grid;grid-template-columns:1fr;gap:24px}
-        .diff-card{background:linear-gradient(135deg,rgba(255,181,76,.1) 0%,rgba(255,181,76,.05) 100%);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:40px;transition:var(--transition)}
-        .diff-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--color-brand)}
-        .diff-card h3{font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
-        .diff-card h3 span:first-child{font-size:28px}
-        .diff-card p{color:var(--color-text-light);font-size:16px}
-        @media(min-width:768px){.diff-grid{grid-template-columns:repeat(2,1fr)}}
+        .step h3{font-size:22px;margin-bottom:12px}
+        .step p{color:var(--color-text-light);font-size:16px}
+        @media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr);gap:56px}.step{flex-direction:column;text-align:center;align-items:center}}
         .use-cases{background:var(--color-bg)}
-        .use-cases-grid{display:grid;grid-template-columns:1fr;gap:24px}
-        .use-case-card{background:var(--color-card);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:32px;text-align:center;transition:var(--transition)}
-        .use-case-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
-        .use-case-icon{font-size:48px;margin-bottom:20px}
-        .use-case-card h3{font-size:20px;margin-bottom:12px}
-        .use-case-card p{color:var(--color-text-light);font-size:14px}
-        @media(min-width:640px){.use-cases-grid{grid-template-columns:repeat(2,1fr)}}
-        @media(min-width:1024px){.use-cases-grid{grid-template-columns:repeat(3,1fr)}}
+        .use-cases .card{text-align:center}
+        .use-cases .card-icon{margin:0 auto 20px}
         .integration{background:var(--color-card)}
-        .integration-content{display:grid;grid-template-columns:1fr;gap:60px;align-items:center}
-        .integration-text h2{font-size:clamp(32px,5vw,48px);margin-bottom:24px}
+        .integration-content{display:grid;grid-template-columns:1fr;gap:48px;align-items:start}
+        .integration-text h2{font-size:clamp(30px,5vw,46px);margin-bottom:24px}
         .integration-text>p{font-size:18px;color:var(--color-text-light);margin-bottom:32px}
-        .integration-options{display:flex;flex-direction:column;gap:16px}
-        .integration-option{display:flex;align-items:center;gap:16px;padding:20px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md);transition:var(--transition)}
-        .integration-option:hover{border-color:var(--color-brand);background:var(--color-brand-light)}
-        .integration-option-icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--color-card);border-radius:var(--radius-sm);font-size:20px}
-        .integration-option h4{font-size:16px;margin-bottom:2px}
+        .integration-options{display:flex;flex-direction:column;gap:16px;list-style:none}
+        .integration-option{display:flex;align-items:center;gap:16px;padding:20px;background:var(--color-bg);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+        .integration-option-icon{width:48px;height:48px;min-width:48px;display:flex;align-items:center;justify-content:center;background:var(--color-card);border-radius:var(--radius-sm);font-size:20px}
+        .integration-option h3{font-size:16px;margin-bottom:2px}
         .integration-option p{font-size:14px;color:var(--color-text-light);margin:0}
-        .code-block{background:#1e293b;border-radius:var(--radius-lg);padding:24px;overflow-x:auto}
-        .code-block pre{color:#e2e8f0;font-family:monospace;font-size:14px;line-height:1.6;margin:0}
-        .code-block .keyword{color:#c084fc}
-        .code-block .string{color:#86efac}
-        .code-block .comment{color:#64748b}
+        .code-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+        .code-block{background:#1e293b;border-radius:var(--radius-lg);padding:20px 24px;overflow-x:auto}
+        .code-block figcaption{color:#cbd5e1;font-size:13px;font-weight:600;margin-bottom:10px}
+        .code-block pre{color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;line-height:1.6;margin:0}
+        .code-block .k{color:#d8b4fe}
+        .code-block .s{color:#86efac}
+        .code-block .c{color:#94a3b8}
         @media(min-width:1024px){.integration-content{grid-template-columns:1fr 1fr}}
-        .compliance{background:linear-gradient(135deg,var(--color-text) 0%,#2d3748 100%);color:var(--color-card)}
-        .compliance .section-header h2{color:var(--color-card)}
-        .compliance .section-header p{color:rgba(255,255,255,.7)}
-        .compliance-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
-        .compliance-badge{display:flex;flex-direction:column;align-items:center;gap:12px;padding:32px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-lg);min-width:160px;transition:var(--transition)}
-        .compliance-badge:hover{background:rgba(255,255,255,.15);transform:translateY(-4px)}
-        .compliance-badge-icon{width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:var(--color-brand);border-radius:50%;font-size:28px}
-        .compliance-badge h4{font-size:18px;text-align:center}
-        .pricing{background:var(--color-bg)}
-        .pricing-cards{display:grid;grid-template-columns:1fr;gap:32px;max-width:900px;margin:0 auto}
-        .pricing-card{background:var(--color-card);border:2px solid var(--color-border);border-radius:var(--radius-xl);padding:40px;transition:var(--transition)}
-        .pricing-card.featured{border-color:var(--color-brand);position:relative;overflow:hidden}
-        .pricing-card.featured::before{content:'Popular';position:absolute;top:20px;right:-30px;background:var(--color-brand);padding:4px 40px;font-size:12px;font-weight:700;transform:rotate(45deg)}
-        .pricing-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-xl)}
-        .pricing-card h3{font-size:24px;margin-bottom:8px}
-        .pricing-card .price{font-size:48px;font-weight:700;font-family:'Space Grotesk',sans-serif;margin:24px 0}
-        .pricing-card .price span{font-size:18px;font-weight:400;color:var(--color-text-light)}
-        .pricing-card .price-note{font-size:14px;color:var(--color-text-light);margin-top:-16px;margin-bottom:24px}
-        .pricing-features{list-style:none;margin-bottom:32px}
-        .pricing-features li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-border);font-size:15px}
-        .pricing-features li:last-child{border-bottom:none}
-        .pricing-features li svg{width:20px;height:20px;color:var(--color-success);flex-shrink:0}
-        @media(min-width:768px){.pricing-cards{grid-template-columns:repeat(2,1fr)}}
+        .privacy{background:linear-gradient(135deg,var(--color-text) 0%,#2d3748 100%);color:#fff}
+        .privacy .section-header h2{color:#fff}
+        .privacy .section-header p{color:rgba(255,255,255,.8)}
+        .facts{display:grid;grid-template-columns:1fr;gap:20px;list-style:none}
+        .fact{padding:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius-lg)}
+        .fact h3{font-size:18px;margin-bottom:8px;color:var(--color-brand)}
+        .fact p{font-size:15px;color:rgba(255,255,255,.85)}
+        @media(min-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}
+        @media(min-width:1024px){.facts{grid-template-columns:repeat(3,1fr)}}
+        .demo{background:var(--color-bg)}
+        .demo-cards{display:grid;grid-template-columns:1fr;gap:28px;max-width:960px;margin:0 auto}
+        .demo-card{background:var(--color-card);border:2px solid var(--color-border);border-radius:var(--radius-xl);padding:36px;display:flex;flex-direction:column;gap:16px}
+        .demo-card.featured{border-color:var(--color-brand)}
+        .demo-card h3{font-size:24px}
+        .demo-card p{color:var(--color-text-light)}
+        .demo-card ol{padding-left:20px;color:var(--color-text-light);display:flex;flex-direction:column;gap:6px}
+        .demo-card .btn{margin-top:auto;align-self:flex-start}
+        .note{font-size:14px;color:var(--color-text-light);background:var(--color-bg-alt);border-left:4px solid var(--color-brand-dark);padding:10px 14px;border-radius:var(--radius-sm)}
+        @media(min-width:768px){.demo-cards{grid-template-columns:repeat(2,1fr)}}
         .faq{background:var(--color-card)}
         .faq-list{max-width:800px;margin:0 auto}
         .faq-item{border-bottom:1px solid var(--color-border)}
-        .faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;padding:24px 0;background:none;border:none;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;text-align:left;cursor:pointer;transition:var(--transition)}
-        .faq-question:hover{color:var(--color-brand-dark)}
-        .faq-question svg{width:24px;height:24px;transition:var(--transition);flex-shrink:0}
-        .faq-item.active .faq-question svg{transform:rotate(180deg)}
-        .faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease}
-        .faq-item.active .faq-answer{max-height:500px}
-        .faq-answer p{padding-bottom:24px;color:var(--color-text-light);font-size:16px;line-height:1.7}
-        .cta-section{background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);padding:100px 0;text-align:center}
-        .cta-section h2{font-size:clamp(32px,5vw,48px);margin-bottom:20px}
-        .cta-section p{font-size:18px;color:rgba(26,26,46,.8);max-width:600px;margin:0 auto 40px}
+        .faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;cursor:pointer;list-style:none}
+        .faq-item summary::-webkit-details-marker{display:none}
+        .faq-item summary:hover{color:#8a5200}
+        .faq-item summary svg{width:24px;height:24px;transition:var(--transition);flex-shrink:0}
+        .faq-item[open] summary svg{transform:rotate(180deg)}
+        .faq-item p{padding-bottom:22px;color:var(--color-text-light);font-size:16px;line-height:1.7}
+        .cta-section{background:linear-gradient(135deg,var(--color-brand) 0%,var(--color-brand-dark) 100%);padding:96px 0;text-align:center}
+        .cta-section h2{font-size:clamp(30px,5vw,46px);margin-bottom:20px}
+        .cta-section p{font-size:18px;color:var(--color-text);max-width:620px;margin:0 auto 36px}
         .cta-buttons{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
-        .cta-section .btn-primary{background:var(--color-text);color:var(--color-card)}
+        .cta-section .btn-primary{background:var(--color-text);color:#fff}
         .cta-section .btn-primary:hover{background:#2d3748}
         .cta-section .btn-secondary{background:transparent;border-color:var(--color-text);color:var(--color-text)}
-        .cta-section .btn-secondary:hover{background:var(--color-text);color:var(--color-card)}
-        .footer{background:var(--color-text);color:rgba(255,255,255,.7);padding:80px 0 40px}
-        .footer-grid{display:grid;grid-template-columns:1fr;gap:48px;margin-bottom:60px}
-        .footer-brand img{height:40px;margin-bottom:20px}
-        .footer-brand p{font-size:15px;line-height:1.7;max-width:300px}
-        .footer-links h4{color:var(--color-card);font-size:16px;margin-bottom:20px}
+        .cta-section .btn-secondary:hover{background:var(--color-text);color:#fff}
+        .footer{background:var(--color-text);color:rgba(255,255,255,.8);padding:72px 0 36px}
+        .footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:48px}
+        .footer-brand img{height:40px;width:auto;margin-bottom:20px}
+        .footer-brand p{font-size:15px;line-height:1.7;max-width:320px}
+        .footer-links h2{color:#fff;font-size:16px;margin-bottom:18px}
         .footer-links ul{list-style:none}
         .footer-links li{margin-bottom:12px}
         .footer-links a{font-size:15px;transition:var(--transition)}
         .footer-links a:hover{color:var(--color-brand)}
-        .footer-bottom{display:flex;flex-direction:column;gap:20px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
-        .footer-bottom p{font-size:14px}
-        .footer-social{display:flex;gap:16px;justify-content:center}
-        .footer-social a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border-radius:50%;transition:var(--transition)}
-        .footer-social a:hover{background:var(--color-brand);color:var(--color-text)}
-        @media(min-width:768px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}.footer-bottom{flex-direction:row;justify-content:space-between;text-align:left}}
-        .scroll-top{position:fixed;bottom:30px;right:30px;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:var(--color-brand);border:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transition:var(--transition);box-shadow:var(--shadow-lg);z-index:999}
+        .footer-bottom{padding-top:32px;border-top:1px solid rgba(255,255,255,.15);font-size:14px;text-align:center}
+        @media(min-width:768px){.footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}.footer-bottom{text-align:left}}
+        .scroll-top{position:fixed;bottom:24px;right:24px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--color-brand);color:var(--color-text);border:none;border-radius:50%;cursor:pointer;opacity:0;visibility:hidden;transition:var(--transition);box-shadow:var(--shadow-lg);z-index:999}
         .scroll-top.visible{opacity:1;visibility:visible}
-        .scroll-top:hover{transform:translateY(-4px);background:var(--color-brand-dark)}
+        .scroll-top:hover{background:var(--color-brand-dark)}
+        .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
         [data-lang="en"] .lang-es,[data-lang="es"] .lang-en{display:none !important}
     </style>
 </head>
-<body data-lang="es">
-    <nav class="nav">
-        <div class="nav-container">
-            <a href="#" class="nav-logo"><img src="img/truuser.png" alt="Truuser"></a>
+<body data-lang="es" id="inicio">
+    <a class="skip-link" href="#contenido"><span class="lang-es">Saltar al contenido</span><span class="lang-en">Skip to content</span></a>
+    <header class="nav">
+        <nav class="nav-container" aria-label="Principal">
+            <a href="#inicio" class="nav-logo"><img src="img/truuser.png" alt="Truuser, inicio" width="120" height="32"></a>
             <div class="nav-links">
-                <a href="#solution" class="lang-es">Solucion</a><a href="#solution" class="lang-en">Solution</a>
-                <a href="#benefits" class="lang-es">Beneficios</a><a href="#benefits" class="lang-en">Benefits</a>
-                <a href="#how-it-works" class="lang-es">Como funciona</a><a href="#how-it-works" class="lang-en">How it works</a>
-                <a href="#pricing" class="lang-es">Precios</a><a href="#pricing" class="lang-en">Pricing</a>
-                <a href="#faq">FAQ</a>
+                <a href="#solucion"><span class="lang-es">Qué es</span><span class="lang-en">What it is</span></a>
+                <a href="#como-funciona"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></a>
+                <a href="#plataformas"><span class="lang-es">Para plataformas</span><span class="lang-en">For platforms</span></a>
+                <a href="#demo">Demo</a>
+                <a href="#preguntas"><span class="lang-es">Preguntas</span><span class="lang-en">FAQ</span></a>
             </div>
             <div class="nav-actions">
-                <button class="lang-toggle" onclick="toggleLanguage()"><span class="lang-es">EN</span><span class="lang-en">ES</span></button>
-                <a href="mailto:hola@truuser.com" class="btn btn-primary nav-cta"><span class="lang-es">Contactar</span><span class="lang-en">Contact</span></a>
-                <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+                <button class="lang-toggle" type="button" onclick="toggleLanguage()"><span class="lang-es" lang="en" aria-label="Switch to English">EN</span><span class="lang-en" lang="es" aria-label="Cambiar a español">ES</span></button>
+                <a href="mailto:info@truuser.com" class="btn btn-primary nav-cta"><span class="lang-es">Contactar</span><span class="lang-en">Contact</span></a>
+                <button class="mobile-menu-btn" type="button" aria-controls="mobileMenu" aria-expanded="false" onclick="toggleMobileMenu(this)"><span class="visually-hidden lang-es">Menú</span><span class="visually-hidden lang-en">Menu</span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
             </div>
-        </div>
+        </nav>
         <div class="mobile-menu" id="mobileMenu">
-            <a href="#solution" class="lang-es">Solucion</a><a href="#solution" class="lang-en">Solution</a>
-            <a href="#benefits" class="lang-es">Beneficios</a><a href="#benefits" class="lang-en">Benefits</a>
-            <a href="#how-it-works" class="lang-es">Como funciona</a><a href="#how-it-works" class="lang-en">How it works</a>
-            <a href="#pricing" class="lang-es">Precios</a><a href="#pricing" class="lang-en">Pricing</a>
-            <a href="#faq">FAQ</a>
-            <a href="mailto:hola@truuser.com" class="lang-es">Contactar</a><a href="mailto:hola@truuser.com" class="lang-en">Contact</a>
+            <a href="#solucion"><span class="lang-es">Qué es</span><span class="lang-en">What it is</span></a>
+            <a href="#como-funciona"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></a>
+            <a href="#plataformas"><span class="lang-es">Para plataformas</span><span class="lang-en">For platforms</span></a>
+            <a href="#demo">Demo</a>
+            <a href="#preguntas"><span class="lang-es">Preguntas</span><span class="lang-en">FAQ</span></a>
+            <a href="mailto:info@truuser.com"><span class="lang-es">Contactar</span><span class="lang-en">Contact</span></a>
         </div>
-    </nav>
+    </header>
 
-    <section class="hero">
+    <main id="contenido">
+    <section class="hero" aria-labelledby="titulo-hero">
         <div class="container hero-container">
             <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="hero-badge-dot"></span>
-                    <span class="lang-es">Listo para eIDAS 2.0</span><span class="lang-en">eIDAS 2.0 Ready</span>
-                </div>
-                <h1><span class="lang-es">Tu identidad,<br><span class="text-gradient">tu control</span></span><span class="lang-en">Your identity,<br><span class="text-gradient">your control</span></span></h1>
+                <p class="hero-badge">
+                    <span class="hero-badge-dot" aria-hidden="true"></span>
+                    <span class="lang-es">Inicio de sesión con OpenID Connect</span><span class="lang-en">Sign-in with OpenID Connect</span>
+                </p>
+                <h1 id="titulo-hero"><span class="lang-es">Tu identidad verificada,<br><span class="text-gradient">tu control</span></span><span class="lang-en">Your verified identity,<br><span class="text-gradient">your control</span></span></h1>
                 <p class="hero-subtitle">
-                    <span class="lang-es">El wallet de identidad digital que devuelve el poder a los usuarios y ofrece a las plataformas verificacion instantanea, compliance simplificado y maxima seguridad.</span>
-                    <span class="lang-en">The digital identity wallet that empowers users and offers platforms instant verification, simplified compliance, and maximum security.</span>
+                    <span class="lang-es">Verifica tu identidad una vez y entra en cada plataforma compartiendo solo lo que tú eliges: por ejemplo, que eres mayor de edad, sin enseñar tu documento.</span>
+                    <span class="lang-en">Verify your identity once and sign in to each platform sharing only what you choose: for example, that you are over 18, without showing your ID document.</span>
                 </p>
                 <div class="hero-cta-buttons">
-                    <a href="mailto:hola@truuser.com" class="btn btn-primary"><span class="lang-es">Solicitar demo</span><span class="lang-en">Request demo</span></a>
-                    <a href="#how-it-works" class="btn btn-secondary"><span class="lang-es">Ver como funciona</span><span class="lang-en">See how it works</span></a>
+                    <a href="#demo" class="btn btn-primary"><span class="lang-es">Ver la demo</span><span class="lang-en">See the demo</span></a>
+                    <a href="#como-funciona" class="btn btn-secondary"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></a>
                 </div>
-                <div class="hero-trust">
-                    <div class="trust-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        <span>GDPR Compliant</span>
-                    </div>
-                    <div class="trust-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        <span class="lang-es">Verificacion en segundos</span><span class="lang-en">Verification in seconds</span>
-                    </div>
-                    <div class="trust-item">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                        <span class="lang-es">Sin custodia de documentos</span><span class="lang-en">No document custody</span>
-                    </div>
-                </div>
+                <ul class="hero-trust">
+                    <li class="trust-item">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span class="lang-es">Estándar OpenID Connect</span><span class="lang-en">OpenID Connect standard</span>
+                    </li>
+                    <li class="trust-item">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span class="lang-es">Sin contraseñas</span><span class="lang-en">No passwords</span>
+                    </li>
+                    <li class="trust-item">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span class="lang-es">Tu biometría no se guarda</span><span class="lang-en">Your biometrics are never stored</span>
+                    </li>
+                </ul>
             </div>
-            <div class="hero-image"><img src="img/hero-woman.jpg" alt="Usuario feliz con Truuser"></div>
+            <div class="hero-image"><img src="img/hero-woman.jpg" alt="" width="600" height="600"></div>
         </div>
     </section>
 
-    <section class="section problem">
+    <section class="section problem" aria-labelledby="titulo-problema">
         <div class="container">
             <div class="section-header">
-                <h2><span class="lang-es">El problema de la identidad digital</span><span class="lang-en">The digital identity problem</span></h2>
-                <p><span class="lang-es">Usuarios y plataformas sufren un sistema roto que genera friccion, riesgos y costes innecesarios.</span><span class="lang-en">Users and platforms suffer from a broken system that creates friction, risks, and unnecessary costs.</span></p>
+                <h2 id="titulo-problema"><span class="lang-es">El problema de la identidad en internet</span><span class="lang-en">The identity problem online</span></h2>
+                <p><span class="lang-es">Demostrar quién eres, o solo tu edad, sigue costando demasiado a las personas y a las plataformas.</span><span class="lang-en">Proving who you are, or just your age, still costs people and platforms far too much.</span></p>
             </div>
-            <div class="problem-grid">
-                <div class="problem-card">
-                    <div class="problem-icon">&#128260;</div>
-                    <h3 class="lang-es">Verificacion repetitiva</h3><h3 class="lang-en">Repetitive verification</h3>
-                    <p class="lang-es">Los usuarios deben verificar su identidad una y otra vez en cada plataforma, subiendo los mismos documentos decenas de veces.</p>
-                    <p class="lang-en">Users must verify their identity over and over on each platform, uploading the same documents dozens of times.</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">&#128196;</div>
-                    <h3 class="lang-es">Documentos expuestos</h3><h3 class="lang-en">Exposed documents</h3>
-                    <p class="lang-es">Las plataformas almacenan copias de documentos sensibles, creando riesgos de seguridad y responsabilidades legales.</p>
-                    <p class="lang-en">Platforms store copies of sensitive documents, creating security risks and legal liabilities.</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">&#128184;</div>
-                    <h3 class="lang-es">KYC costoso</h3><h3 class="lang-en">Expensive KYC</h3>
-                    <p class="lang-es">Los procesos de verificacion tradicionales son lentos, caros y generan alta friccion que reduce las conversiones.</p>
-                    <p class="lang-en">Traditional verification processes are slow, expensive, and create high friction that reduces conversions.</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">&#127917;</div>
-                    <h3 class="lang-es">Fraude multicuenta</h3><h3 class="lang-en">Multi-account fraud</h3>
-                    <p class="lang-es">Las plataformas luchan contra cuentas falsas y fraude de identidad sin herramientas efectivas de prevencion.</p>
-                    <p class="lang-en">Platforms struggle against fake accounts and identity fraud without effective prevention tools.</p>
-                </div>
-            </div>
+            <ul class="card-grid cols-4">
+                <li class="card">
+                    <div class="card-icon" aria-hidden="true">&#128260;</div>
+                    <h3><span class="lang-es">Verificar una y otra vez</span><span class="lang-en">Verifying again and again</span></h3>
+                    <p><span class="lang-es">Cada plataforma vuelve a pedir el documento y una foto, aunque ya lo hayas hecho en otra.</span><span class="lang-en">Every platform asks for your ID and a selfie again, even if you already did it elsewhere.</span></p>
+                </li>
+                <li class="card">
+                    <div class="card-icon" aria-hidden="true">&#128196;</div>
+                    <h3><span class="lang-es">Copias de documentos</span><span class="lang-en">Copies of documents</span></h3>
+                    <p><span class="lang-es">Para saber solo tu edad, muchas guardan una copia entera de tu documento.</span><span class="lang-en">To learn only your age, many keep a full copy of your ID document.</span></p>
+                </li>
+                <li class="card">
+                    <div class="card-icon" aria-hidden="true">&#128273;</div>
+                    <h3><span class="lang-es">Contraseñas</span><span class="lang-en">Passwords</span></h3>
+                    <p><span class="lang-es">Una contraseña más por servicio, que se olvida, se repite y se filtra.</span><span class="lang-en">One more password per service, forgotten, reused and leaked.</span></p>
+                </li>
+                <li class="card">
+                    <div class="card-icon" aria-hidden="true">&#127917;</div>
+                    <h3><span class="lang-es">Cuentas falsas</span><span class="lang-en">Fake accounts</span></h3>
+                    <p><span class="lang-es">Sin saber si detrás hay una persona real, una sola persona puede abrir decenas de cuentas.</span><span class="lang-en">Without knowing there is a real person behind it, one person can open dozens of accounts.</span></p>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <section class="section solution" id="solution">
+    <section class="section solution" id="solucion" aria-labelledby="titulo-solucion">
         <div class="container">
             <div class="solution-content">
                 <div class="solution-text">
-                    <h2><span class="lang-es">Truuser: La solucion <span class="text-gradient">inteligente</span></span><span class="lang-en">Truuser: The <span class="text-gradient">smart</span> solution</span></h2>
-                    <p><span class="lang-es">Un wallet de identidad digital que permite a los usuarios verificarse una sola vez y compartir solo los atributos necesarios con cada plataforma. Sin documentos, sin friccion, con total privacidad.</span><span class="lang-en">A digital identity wallet that allows users to verify once and share only the necessary attributes with each platform. No documents, no friction, with total privacy.</span></p>
-                    <div class="solution-features">
-                        <div class="solution-feature">
-                            <div class="solution-feature-icon">&#128274;</div>
+                    <h2 id="titulo-solucion"><span class="lang-es">Truuser: <span class="text-gradient">entra con tu identidad verificada</span></span><span class="lang-en">Truuser: <span class="text-gradient">sign in with your verified identity</span></span></h2>
+                    <p><span class="lang-es">Truuser es un proveedor de identidad. Verificas tu identidad una vez y, cuando una plataforma te pide entrar con Truuser, tú decides qué datos verificados le das.</span><span class="lang-en">Truuser is an identity provider. You verify your identity once and, when a platform asks you to sign in with Truuser, you decide which verified data it gets.</span></p>
+                    <ul class="feature-list">
+                        <li class="feature">
+                            <div class="feature-icon" aria-hidden="true">&#128269;</div>
                             <div>
-                                <h4 class="lang-es">Verificacion unica</h4><h4 class="lang-en">One-time verification</h4>
-                                <p class="lang-es">Documento + biometria con prueba de vida. Una vez verificado, para siempre.</p>
-                                <p class="lang-en">Document + biometrics with liveness proof. Once verified, forever.</p>
+                                <h3><span class="lang-es">Documento y prueba de vida</span><span class="lang-en">ID document and liveness check</span></h3>
+                                <p><span class="lang-es">La verificación la hace FaceTec con tu documento y un vídeo corto de tu cara. Truuser no guarda tu biometría.</span><span class="lang-en">FaceTec verifies your ID document and a short video of your face. Truuser does not store your biometrics.</span></p>
                             </div>
-                        </div>
-                        <div class="solution-feature">
-                            <div class="solution-feature-icon">&#10024;</div>
+                        </li>
+                        <li class="feature">
+                            <div class="feature-icon" aria-hidden="true">&#9989;</div>
                             <div>
-                                <h4 class="lang-es">Login por atributos</h4><h4 class="lang-en">Attribute-based login</h4>
-                                <p class="lang-es">Comparte solo lo necesario: ">18", "residente UE", "documento valido". Nunca el documento completo.</p>
-                                <p class="lang-en">Share only what's needed: ">18", "EU resident", "valid document". Never the full document.</p>
+                                <h3><span class="lang-es">Solo lo necesario</span><span class="lang-en">Only what is needed</span></h3>
+                                <p><span class="lang-es">Una plataforma puede saber que eres mayor de 18 sin conocer tu fecha de nacimiento. Siempre ves qué pide y lo apruebas tú.</span><span class="lang-en">A platform can learn that you are over 18 without knowing your date of birth. You always see what it asks for and approve it yourself.</span></p>
                             </div>
-                        </div>
-                        <div class="solution-feature">
-                            <div class="solution-feature-icon">&#128100;</div>
+                        </li>
+                        <li class="feature">
+                            <div class="feature-icon" aria-hidden="true">&#128100;</div>
                             <div>
-                                <h4 class="lang-es">Multi-identidades</h4><h4 class="lang-en">Multi-identities</h4>
-                                <p class="lang-es">Crea identidades por contexto: profesional, anonima, +18. Tu decides que compartir en cada caso.</p>
-                                <p class="lang-en">Create context-specific identities: professional, anonymous, +18. You decide what to share in each case.</p>
+                                <h3><span class="lang-es">Un identificador distinto en cada sitio</span><span class="lang-en">A different identifier on every site</span></h3>
+                                <p><span class="lang-es">Cada plataforma te conoce con un identificador propio: dos plataformas no pueden cruzar sus datos para seguirte.</span><span class="lang-en">Each platform knows you by its own identifier: two platforms cannot match their data to track you.</span></p>
                             </div>
-                        </div>
-                    </div>
+                        </li>
+                        <li class="feature">
+                            <div class="feature-icon" aria-hidden="true">&#128274;</div>
+                            <div>
+                                <h3><span class="lang-es">Sin contraseñas</span><span class="lang-en">No passwords</span></h3>
+                                <p><span class="lang-es">Entras con un código que te llega al correo y, después, con una passkey de tu móvil u ordenador.</span><span class="lang-en">You sign in with a code sent to your email and, after that, with a passkey on your phone or computer.</span></p>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="solution-image"><img src="img/happy-user.jpg" alt="Usuario satisfecho usando Truuser"></div>
+                <div class="solution-image"><img src="img/happy-user.jpg" alt="" width="600" height="600" loading="lazy"></div>
             </div>
         </div>
     </section>
 
-    <section class="section benefits" id="benefits">
+    <section class="section benefits" aria-labelledby="titulo-beneficios">
         <div class="container">
             <div class="section-header">
-                <h2><span class="lang-es">Beneficios para todos</span><span class="lang-en">Benefits for everyone</span></h2>
-                <p><span class="lang-es">Truuser crea valor tanto para usuarios como para plataformas. Elige tu perspectiva.</span><span class="lang-en">Truuser creates value for both users and platforms. Choose your perspective.</span></p>
+                <h2 id="titulo-beneficios"><span class="lang-es">Ventajas para las dos partes</span><span class="lang-en">Benefits for both sides</span></h2>
+                <p><span class="lang-es">Las personas comparten menos y las plataformas reciben datos en los que pueden confiar.</span><span class="lang-en">People share less and platforms receive data they can trust.</span></p>
             </div>
-            <div class="benefits-tabs">
-                <button class="tab-btn active" onclick="switchTab('users')"><span class="lang-es">Para Usuarios</span><span class="lang-en">For Users</span></button>
-                <button class="tab-btn" onclick="switchTab('platforms')"><span class="lang-es">Para Plataformas</span><span class="lang-en">For Platforms</span></button>
-            </div>
-            <div class="tab-content active" id="tab-users">
-                <div class="benefits-grid">
-                    <div class="benefit-card"><div class="benefit-icon">&#9889;</div><h3 class="lang-es">Verificacion instantanea</h3><h3 class="lang-en">Instant verification</h3><p class="lang-es">Verificate una vez y accede a cualquier plataforma en segundos. Sin repetir procesos, sin esperas.</p><p class="lang-en">Verify once and access any platform in seconds. No repeated processes, no waiting.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#128737;</div><h3 class="lang-es">Privacidad total</h3><h3 class="lang-en">Total privacy</h3><p class="lang-es">Tus documentos nunca salen de tu control. Solo compartes atributos verificados, no informacion sensible.</p><p class="lang-en">Your documents never leave your control. You only share verified attributes, not sensitive information.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#127919;</div><h3 class="lang-es">Control granular</h3><h3 class="lang-en">Granular control</h3><p class="lang-es">Decide exactamente que informacion compartes con cada servicio. Diferentes identidades para diferentes contextos.</p><p class="lang-en">Decide exactly what information you share with each service. Different identities for different contexts.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#127757;</div><h3 class="lang-es">Reputacion portable</h3><h3 class="lang-en">Portable reputation</h3><p class="lang-es">Tu historial verificado te acompana. Lleva tu reputacion de una plataforma a otra sin empezar de cero.</p><p class="lang-en">Your verified history follows you. Take your reputation from one platform to another without starting over.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#128274;</div><h3 class="lang-es">Seguridad maxima</h3><h3 class="lang-en">Maximum security</h3><p class="lang-es">Cifrado de extremo a extremo, biometria avanzada y arquitectura zero-knowledge protegen tu identidad.</p><p class="lang-en">End-to-end encryption, advanced biometrics, and zero-knowledge architecture protect your identity.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#128171;</div><h3 class="lang-es">Experiencia premium</h3><h3 class="lang-en">Premium experience</h3><p class="lang-es">Olvidate de formularios interminables y verificaciones repetitivas. Accede a servicios con un solo clic.</p><p class="lang-en">Forget endless forms and repetitive verifications. Access services with a single click.</p></div>
+            <div class="benefits-cols">
+                <div>
+                    <h3 class="col-title"><span class="lang-es">Para las personas</span><span class="lang-en">For people</span></h3>
+                    <ul class="card-grid">
+                        <li class="card">
+                            <h3><span class="lang-es">Verificas una vez</span><span class="lang-en">Verify once</span></h3>
+                            <p><span class="lang-es">La misma verificación sirve en todas las plataformas que usan Truuser.</span><span class="lang-en">The same verification works on every platform that uses Truuser.</span></p>
+                        </li>
+                        <li class="card">
+                            <h3><span class="lang-es">Ves qué compartes</span><span class="lang-en">See what you share</span></h3>
+                            <p><span class="lang-es">Antes de entrar ves qué datos pide la plataforma y quién es.</span><span class="lang-en">Before signing in you see which data the platform asks for and who it is.</span></p>
+                        </li>
+                        <li class="card">
+                            <h3><span class="lang-es">Cierras sesiones</span><span class="lang-en">Close sessions</span></h3>
+                            <p><span class="lang-es">Desde tu cuenta ves tus sesiones abiertas y las cierras cuando quieras.</span><span class="lang-en">From your account you see your open sessions and close them whenever you want.</span></p>
+                        </li>
+                        <li class="card">
+                            <h3><span class="lang-es">Borras tu cuenta</span><span class="lang-en">Delete your account</span></h3>
+                            <p><span class="lang-es">Si la borras, se eliminan tus datos (detalles en la <a href="privacidad.html" style="text-decoration:underline">política de privacidad</a>).</span><span class="lang-en">If you delete it, your data is erased (details in the <a href="privacidad.html" style="text-decoration:underline">privacy policy</a>).</span></p>
+                        </li>
+                    </ul>
                 </div>
-            </div>
-            <div class="tab-content" id="tab-platforms">
-                <div class="benefits-grid">
-                    <div class="benefit-card"><div class="benefit-icon">&#128176;</div><h3 class="lang-es">KYC asequible</h3><h3 class="lang-en">Affordable KYC</h3><p class="lang-es">Reduce hasta un 80% los costes de verificacion. Paga solo por verificaciones exitosas, no por intentos.</p><p class="lang-en">Reduce verification costs by up to 80%. Pay only for successful verifications, not attempts.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#128200;</div><h3 class="lang-es">Mayor conversion</h3><h3 class="lang-en">Higher conversion</h3><p class="lang-es">Elimina la friccion del onboarding. Los usuarios verificados convierten hasta 3x mas que los procesos tradicionales.</p><p class="lang-en">Eliminate onboarding friction. Verified users convert up to 3x more than traditional processes.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#9878;</div><h3 class="lang-es">Compliance simplificado</h3><h3 class="lang-en">Simplified compliance</h3><p class="lang-es">Cumple con GDPR, eIDAS 2.0 y regulaciones KYC/AML sin almacenar documentos sensibles.</p><p class="lang-en">Comply with GDPR, eIDAS 2.0, and KYC/AML regulations without storing sensitive documents.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#128683;</div><h3 class="lang-es">Antifraude avanzado</h3><h3 class="lang-en">Advanced anti-fraud</h3><p class="lang-es">Detecta y previene cuentas duplicadas y fraude de identidad con verificacion biometrica real.</p><p class="lang-en">Detect and prevent duplicate accounts and identity fraud with real biometric verification.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#128268;</div><h3 class="lang-es">Integracion sencilla</h3><h3 class="lang-en">Easy integration</h3><p class="lang-es">OIDC/SSO, REST API y SDKs para web y movil. Integra en horas, no en semanas.</p><p class="lang-en">OIDC/SSO, REST API, and SDKs for web and mobile. Integrate in hours, not weeks.</p></div>
-                    <div class="benefit-card"><div class="benefit-icon">&#128202;</div><h3 class="lang-es">Sin custodia</h3><h3 class="lang-en">No custody</h3><p class="lang-es">Recibe tokens firmados y auditables sin almacenar documentos. Reduce riesgos y responsabilidades.</p><p class="lang-en">Receive signed and auditable tokens without storing documents. Reduce risks and liabilities.</p></div>
+                <div>
+                    <h3 class="col-title"><span class="lang-es">Para las plataformas</span><span class="lang-en">For platforms</span></h3>
+                    <ul class="card-grid">
+                        <li class="card">
+                            <h3><span class="lang-es">Edad sin documentos</span><span class="lang-en">Age without documents</span></h3>
+                            <p><span class="lang-es">Recibes «mayor de 18» firmado por Truuser, con la fecha y el proveedor de la verificación, sin guardar documentos.</span><span class="lang-en">You get “over 18” signed by Truuser, with the date and provider of the verification, without storing documents.</span></p>
+                        </li>
+                        <li class="card">
+                            <h3><span class="lang-es">Una persona, una cuenta</span><span class="lang-en">One person, one account</span></h3>
+                            <p><span class="lang-es">Si lo pides, la misma persona llega siempre con el mismo identificador, aunque abra otra cuenta en Truuser.</span><span class="lang-en">If you ask for it, the same person always arrives with the same identifier, even with a new Truuser account.</span></p>
+                        </li>
+                        <li class="card">
+                            <h3><span class="lang-es">Sin alta previa</span><span class="lang-en">No prior registration</span></h3>
+                            <p><span class="lang-es">Publicas un documento con tus datos de cliente y ya puedes ofrecer «Entrar con Truuser».</span><span class="lang-en">You publish a document with your client metadata and can offer “Sign in with Truuser” right away.</span></p>
+                        </li>
+                        <li class="card">
+                            <h3><span class="lang-es">Datos revocables</span><span class="lang-en">Revocable data</span></h3>
+                            <p><span class="lang-es">Los tokens caducan y puedes comprobar en cualquier momento si un dato verificado sigue siendo válido.</span><span class="lang-en">Tokens expire and you can check at any time whether a verified claim is still valid.</span></p>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section how-it-works" id="how-it-works">
+    <section class="section how-it-works" id="como-funciona" aria-labelledby="titulo-como">
         <div class="container">
             <div class="section-header">
-                <h2><span class="lang-es">Como funciona</span><span class="lang-en">How it works</span></h2>
-                <p><span class="lang-es">Tres simples pasos para una identidad digital segura y portable.</span><span class="lang-en">Three simple steps for a secure and portable digital identity.</span></p>
+                <h2 id="titulo-como"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></h2>
+                <p><span class="lang-es">Tres pasos, y los dos primeros solo se hacen una vez.</span><span class="lang-en">Three steps, and the first two are done only once.</span></p>
             </div>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3 class="lang-es">Verifica tu identidad</h3><h3 class="lang-en">Verify your identity</h3>
-                        <p class="lang-es">Sube tu documento oficial y completa una verificacion biometrica con prueba de vida. IA + revision humana garantizan maxima precision.</p>
-                        <p class="lang-en">Upload your official document and complete a biometric verification with liveness proof. AI + human review ensure maximum accuracy.</p>
+            <ol class="steps">
+                <li class="step">
+                    <div class="step-number" aria-hidden="true">1</div>
+                    <div>
+                        <h3><span class="lang-es">Crea tu cuenta</span><span class="lang-en">Create your account</span></h3>
+                        <p><span class="lang-es">Con tu correo y el código que te enviamos. Después añades una passkey para no volver a pedir códigos.</span><span class="lang-en">With your email and the code we send you. Then you add a passkey so you no longer need codes.</span></p>
                     </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3 class="lang-es">Gestiona tus identidades</h3><h3 class="lang-en">Manage your identities</h3>
-                        <p class="lang-es">Crea diferentes perfiles para diferentes contextos: profesional, personal, anonimo. Configura que atributos compartes en cada uno.</p>
-                        <p class="lang-en">Create different profiles for different contexts: professional, personal, anonymous. Configure which attributes you share in each one.</p>
+                </li>
+                <li class="step">
+                    <div class="step-number" aria-hidden="true">2</div>
+                    <div>
+                        <h3><span class="lang-es">Verifica tu identidad</span><span class="lang-en">Verify your identity</span></h3>
+                        <p><span class="lang-es">Escaneas tu documento y haces la prueba de vida con la cámara. Tardas un par de minutos.</span><span class="lang-en">You scan your ID document and do the liveness check with your camera. It takes a couple of minutes.</span></p>
                     </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3 class="lang-es">Accede a servicios</h3><h3 class="lang-en">Access services</h3>
-                        <p class="lang-es">Conectate a cualquier plataforma compatible con un clic. Aprueba que atributos compartir y recibe acceso instantaneo.</p>
-                        <p class="lang-en">Connect to any compatible platform with one click. Approve which attributes to share and receive instant access.</p>
+                </li>
+                <li class="step">
+                    <div class="step-number" aria-hidden="true">3</div>
+                    <div>
+                        <h3><span class="lang-es">Entra con Truuser</span><span class="lang-en">Sign in with Truuser</span></h3>
+                        <p><span class="lang-es">En una plataforma pulsas «Entrar con Truuser», revisas qué datos pide y los apruebas.</span><span class="lang-en">On a platform you tap “Sign in with Truuser”, review what it asks for and approve it.</span></p>
                     </div>
-                </div>
-            </div>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <section class="section differentiators">
+    <section class="section use-cases" aria-labelledby="titulo-casos">
         <div class="container">
             <div class="section-header">
-                <h2><span class="lang-es">Por que Truuser es diferente</span><span class="lang-en">Why Truuser is different</span></h2>
-                <p><span class="lang-es">No somos otro proveedor de KYC. Somos la infraestructura de identidad del futuro.</span><span class="lang-en">We're not another KYC provider. We're the identity infrastructure of the future.</span></p>
+                <h2 id="titulo-casos"><span class="lang-es">Dónde encaja</span><span class="lang-en">Where it fits</span></h2>
+                <p><span class="lang-es">En cualquier servicio que necesite saber algo cierto de quien entra, sin pedirle más de la cuenta.</span><span class="lang-en">In any service that needs to know something true about who signs in, without asking for more than needed.</span></p>
             </div>
-            <div class="diff-grid">
-                <div class="diff-card">
-                    <h3><span>&#127917;</span> <span class="lang-es">Multi-identidades reales</span><span class="lang-en">Real multi-identities</span></h3>
-                    <p class="lang-es">Una persona, multiples identidades legitimas. Distinguimos entre privacidad legitima y fraude multicuenta. Cada identidad esta vinculada a una persona real verificada.</p>
-                    <p class="lang-en">One person, multiple legitimate identities. We distinguish between legitimate privacy and multi-account fraud. Each identity is linked to a verified real person.</p>
-                </div>
-                <div class="diff-card">
-                    <h3><span>&#128274;</span> <span class="lang-es">Privacidad por diseno</span><span class="lang-en">Privacy by design</span></h3>
-                    <p class="lang-es">Arquitectura zero-knowledge desde el primer dia. Los documentos nunca salen del dispositivo del usuario. Las plataformas solo reciben tokens firmados con los atributos aprobados.</p>
-                    <p class="lang-en">Zero-knowledge architecture from day one. Documents never leave the user's device. Platforms only receive signed tokens with approved attributes.</p>
-                </div>
-                <div class="diff-card">
-                    <h3><span>&#9889;</span> <span class="lang-es">Express Verify</span><span class="lang-en">Express Verify</span></h3>
-                    <p class="lang-es">Migra usuarios existentes sin friccion. Los usuarios de tu plataforma pueden verificarse con Truuser sin re-registrarse, manteniendo su historial y reputacion.</p>
-                    <p class="lang-en">Migrate existing users without friction. Your platform's users can verify with Truuser without re-registering, keeping their history and reputation.</p>
-                </div>
-                <div class="diff-card">
-                    <h3><span>&#127760;</span> <span class="lang-es">Interoperabilidad total</span><span class="lang-en">Total interoperability</span></h3>
-                    <p class="lang-es">Compatible con estandares abiertos: eIDAS 2.0, W3C Verifiable Credentials, DID. Tu identidad funciona en cualquier ecosistema compatible.</p>
-                    <p class="lang-en">Compatible with open standards: eIDAS 2.0, W3C Verifiable Credentials, DID. Your identity works in any compatible ecosystem.</p>
-                </div>
-            </div>
+            <ul class="card-grid cols-3">
+                <li class="card">
+                    <div class="card-icon" aria-hidden="true">&#128286;</div>
+                    <h3><span class="lang-es">Contenido para adultos</span><span class="lang-en">Adult content</span></h3>
+                    <p><span class="lang-es">Comprobar la mayoría de edad sin recoger documentos ni fechas de nacimiento.</span><span class="lang-en">Check age without collecting documents or dates of birth.</span></p>
+                </li>
+                <li class="card">
+                    <div class="card-icon" aria-hidden="true">&#128172;</div>
+                    <h3><span class="lang-es">Comunidades y redes</span><span class="lang-en">Communities and social networks</span></h3>
+                    <p><span class="lang-es">Saber que cada perfil es de una persona real y que no tiene diez cuentas.</span><span class="lang-en">Know that each profile belongs to a real person who does not have ten accounts.</span></p>
+                </li>
+                <li class="card">
+                    <div class="card-icon" aria-hidden="true">&#128722;</div>
+                    <h3><span class="lang-es">Compraventa y alquiler</span><span class="lang-en">Marketplaces and rentals</span></h3>
+                    <p><span class="lang-es">Dar confianza entre desconocidos mostrando que la otra parte está verificada.</span><span class="lang-en">Build trust between strangers by showing that the other party is verified.</span></p>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <section class="section use-cases">
-        <div class="container">
-            <div class="section-header">
-                <h2><span class="lang-es">Casos de uso</span><span class="lang-en">Use cases</span></h2>
-                <p><span class="lang-es">Truuser se adapta a cualquier industria que necesite verificacion de identidad.</span><span class="lang-en">Truuser adapts to any industry that needs identity verification.</span></p>
-            </div>
-            <div class="use-cases-grid">
-                <div class="use-case-card"><div class="use-case-icon">&#127974;</div><h3 class="lang-es">Fintech y Banca</h3><h3 class="lang-en">Fintech & Banking</h3><p class="lang-es">Onboarding digital, cumplimiento KYC/AML, verificacion de edad para productos financieros.</p><p class="lang-en">Digital onboarding, KYC/AML compliance, age verification for financial products.</p></div>
-                <div class="use-case-card"><div class="use-case-icon">&#127920;</div><h3 class="lang-es">Gaming y Apuestas</h3><h3 class="lang-en">Gaming & Betting</h3><p class="lang-es">Verificacion de edad, prevencion de multicuentas, cumplimiento regulatorio en juego online.</p><p class="lang-en">Age verification, multi-account prevention, regulatory compliance in online gaming.</p></div>
-                <div class="use-case-card"><div class="use-case-icon">&#127968;</div><h3 class="lang-es">Alquiler y Sharing</h3><h3 class="lang-en">Rental & Sharing</h3><p class="lang-es">Verificacion de inquilinos, conductores y usuarios de plataformas de economia colaborativa.</p><p class="lang-en">Verification of tenants, drivers, and users of sharing economy platforms.</p></div>
-                <div class="use-case-card"><div class="use-case-icon">&#128722;</div><h3 class="lang-es">E-commerce</h3><h3 class="lang-en">E-commerce</h3><p class="lang-es">Verificacion de vendedores, prevencion de fraude, cumplimiento de restricciones de edad.</p><p class="lang-en">Seller verification, fraud prevention, age restriction compliance.</p></div>
-                <div class="use-case-card"><div class="use-case-icon">&#128188;</div><h3 class="lang-es">HR y Recruiting</h3><h3 class="lang-en">HR & Recruiting</h3><p class="lang-es">Verificacion de candidatos, comprobacion de credenciales, onboarding de empleados.</p><p class="lang-en">Candidate verification, credential checking, employee onboarding.</p></div>
-                <div class="use-case-card"><div class="use-case-icon">&#127973;</div><h3 class="lang-es">Salud y Telemedicina</h3><h3 class="lang-en">Health & Telemedicine</h3><p class="lang-es">Verificacion de pacientes, acceso a historiales, cumplimiento de normativas sanitarias.</p><p class="lang-en">Patient verification, record access, healthcare regulation compliance.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section integration">
+    <section class="section integration" id="plataformas" aria-labelledby="titulo-plataformas">
         <div class="container">
             <div class="integration-content">
                 <div class="integration-text">
-                    <h2><span class="lang-es">Integracion en <span class="text-gradient">minutos</span></span><span class="lang-en">Integration in <span class="text-gradient">minutes</span></span></h2>
-                    <p><span class="lang-es">Multiples opciones de integracion para adaptarse a tu stack tecnologico. Documentacion completa y soporte dedicado.</span><span class="lang-en">Multiple integration options to fit your tech stack. Complete documentation and dedicated support.</span></p>
-                    <div class="integration-options">
-                        <div class="integration-option"><div class="integration-option-icon">&#128273;</div><div><h4>OIDC / SSO</h4><p class="lang-es">Integracion estandar con tu sistema de autenticacion existente.</p><p class="lang-en">Standard integration with your existing authentication system.</p></div></div>
-                        <div class="integration-option"><div class="integration-option-icon">&#9881;</div><div><h4>REST API</h4><p class="lang-es">API completa para integraciones personalizadas y flujos avanzados.</p><p class="lang-en">Complete API for custom integrations and advanced flows.</p></div></div>
-                        <div class="integration-option"><div class="integration-option-icon">&#128241;</div><div><h4>SDKs Web & Mobile</h4><p class="lang-es">Componentes listos para usar en React, iOS, Android y mas.</p><p class="lang-en">Ready-to-use components for React, iOS, Android, and more.</p></div></div>
-                    </div>
+                    <h2 id="titulo-plataformas"><span class="lang-es">Para plataformas: <span class="text-gradient">OpenID Connect estándar</span></span><span class="lang-en">For platforms: <span class="text-gradient">standard OpenID Connect</span></span></h2>
+                    <p><span class="lang-es">Si tu servicio ya sabe hablar OpenID Connect, ya sabe hablar con Truuser. Sin claves que pedir ni formularios de alta para empezar.</span><span class="lang-en">If your service already speaks OpenID Connect, it already speaks Truuser. No keys to request and no sign-up forms to get started.</span></p>
+                    <ul class="integration-options">
+                        <li class="integration-option">
+                            <div class="integration-option-icon" aria-hidden="true">&#128273;</div>
+                            <div>
+                                <h3>OpenID Connect</h3>
+                                <p><span class="lang-es">Discovery, código de autorización con PKCE y tokens firmados que puedes validar con cualquier biblioteca.</span><span class="lang-en">Discovery, authorization code with PKCE and signed tokens you can validate with any library.</span></p>
+                            </div>
+                        </li>
+                        <li class="integration-option">
+                            <div class="integration-option-icon" aria-hidden="true">&#128196;</div>
+                            <div>
+                                <h3><span class="lang-es">Cliente por documento de metadatos</span><span class="lang-en">Client ID Metadata Document</span></h3>
+                                <p><span class="lang-es">Tu <code>client_id</code> es la URL de un JSON que publicas tú. El alta opcional quita el aviso de plataforma no conocida y da acceso a más datos.</span><span class="lang-en">Your <code>client_id</code> is the URL of a JSON you publish. Optional registration removes the unknown-platform notice and unlocks more data.</span></p>
+                            </div>
+                        </li>
+                        <li class="integration-option">
+                            <div class="integration-option-icon" aria-hidden="true">&#9881;</div>
+                            <div>
+                                <h3><span class="lang-es">SDK de TypeScript</span><span class="lang-en">TypeScript SDK</span></h3>
+                                <p><span class="lang-es">Valida el <code>id_token</code>, tipa los datos verificados y resuelve el inicio con QR. Pídenos acceso: aún no está en npm.</span><span class="lang-en">Validates the <code>id_token</code>, types the verified claims and handles QR sign-in. Ask us for access: it is not on npm yet.</span></p>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="integration-visual">
-                    <div class="code-block">
-                        <pre><code><span class="comment">// Verificar usuario con Truuser</span>
-<span class="keyword">const</span> truuser = <span class="keyword">new</span> Truuser({
-  apiKey: <span class="string">'tu_api_key'</span>
+                <div class="code-stack">
+                    <figure class="code-block" tabindex="0">
+                        <figcaption>https://tu-plataforma.example/truuser-client.json</figcaption>
+<pre>{
+  <span class="s">"client_id"</span>: <span class="s">"https://tu-plataforma.example/truuser-client.json"</span>,
+  <span class="s">"client_name"</span>: <span class="s">"Tu plataforma"</span>,
+  <span class="s">"redirect_uris"</span>: [<span class="s">"https://tu-plataforma.example/callback"</span>],
+  <span class="s">"token_endpoint_auth_method"</span>: <span class="s">"none"</span>,
+  <span class="s">"scope"</span>: <span class="s">"openid age"</span>
+}</pre>
+                    </figure>
+                    <figure class="code-block" tabindex="0">
+                        <figcaption>@truuser/sdk</figcaption>
+<pre><span class="k">import</span> { createClient, isOver18 } <span class="k">from</span> <span class="s">'@truuser/sdk/node'</span>;
+
+<span class="k">const</span> truuser = <span class="k">await</span> createClient({
+  issuer: <span class="s">'https://pre.truuser.com'</span>,
+  clientId: <span class="s">'https://tu-plataforma.example/truuser-client.json'</span>,
+  redirectUri: <span class="s">'https://tu-plataforma.example/callback'</span>,
 });
 
-<span class="keyword">const</span> result = <span class="keyword">await</span> truuser.verify({
-  attributes: [<span class="string">'age_over_18'</span>, <span class="string">'eu_resident'</span>],
-  redirectUrl: <span class="string">'https://tu-app.com/callback'</span>
+<span class="c">// /login: guarda state, nonce y codeVerifier en tu sesión</span>
+<span class="k">const</span> { url, state, nonce, codeVerifier } =
+  <span class="k">await</span> truuser.authorizationUrl({ scope: <span class="s">'openid age'</span> });
+
+<span class="c">// /callback: canjea el código y valida el id_token</span>
+<span class="k">const</span> result = <span class="k">await</span> truuser.exchangeCode({
+  code, codeVerifier, state, nonce, returnedState,
 });
-
-<span class="keyword">if</span> (result.verified) {
-  console.log(result.attributes);
-}</code></pre>
-                    </div>
+isOver18(result); <span class="c">// true solo si la edad está verificada</span></pre>
+                    </figure>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="section compliance">
+    <section class="section privacy" aria-labelledby="titulo-privacidad">
         <div class="container">
             <div class="section-header">
-                <h2><span class="lang-es">Cumplimiento garantizado</span><span class="lang-en">Guaranteed compliance</span></h2>
-                <p><span class="lang-es">Disenado desde cero para cumplir con las regulaciones mas exigentes.</span><span class="lang-en">Designed from scratch to comply with the most demanding regulations.</span></p>
+                <h2 id="titulo-privacidad"><span class="lang-es">Privado por diseño</span><span class="lang-en">Private by design</span></h2>
+                <p><span class="lang-es">Lo que hace Truuser con tus datos, sin letra pequeña.</span><span class="lang-en">What Truuser does with your data, no small print.</span></p>
             </div>
-            <div class="compliance-badges">
-                <div class="compliance-badge"><div class="compliance-badge-icon">&#127466;&#127482;</div><h4>GDPR</h4></div>
-                <div class="compliance-badge"><div class="compliance-badge-icon">&#128274;</div><h4>eIDAS 2.0</h4></div>
-                <div class="compliance-badge"><div class="compliance-badge-icon">&#128737;</div><h4>ISO 27001</h4></div>
-                <div class="compliance-badge"><div class="compliance-badge-icon">&#10003;</div><h4>SOC 2</h4></div>
+            <ul class="facts">
+                <li class="fact">
+                    <h3><span class="lang-es">Biometría solo de paso</span><span class="lang-en">Biometrics only in transit</span></h3>
+                    <p><span class="lang-es">Tu cara pasa por Truuser hacia el proveedor de verificación y no se guarda.</span><span class="lang-en">Your face passes through Truuser to the verification provider and is not stored.</span></p>
+                </li>
+                <li class="fact">
+                    <h3><span class="lang-es">Edad calculada, no guardada</span><span class="lang-en">Age computed, not stored</span></h3>
+                    <p><span class="lang-es">«Mayor de 18» se calcula en el momento a partir de tu fecha de nacimiento verificada.</span><span class="lang-en">“Over 18” is computed on the spot from your verified date of birth.</span></p>
+                </li>
+                <li class="fact">
+                    <h3><span class="lang-es">Datos cifrados</span><span class="lang-en">Encrypted data</span></h3>
+                    <p><span class="lang-es">Tus datos verificados se guardan cifrados, con una clave distinta para cada persona.</span><span class="lang-en">Your verified data is stored encrypted, with a different key for each person.</span></p>
+                </li>
+                <li class="fact">
+                    <h3><span class="lang-es">Ningún id interno hacia fuera</span><span class="lang-en">No internal id ever leaves</span></h3>
+                    <p><span class="lang-es">Ni los tokens ni las respuestas llevan tu identificador interno: cada plataforma ve el suyo.</span><span class="lang-en">Neither tokens nor responses carry your internal identifier: each platform sees its own.</span></p>
+                </li>
+                <li class="fact">
+                    <h3><span class="lang-es">Nadie sabe si tienes cuenta</span><span class="lang-en">Nobody can tell if you have an account</span></h3>
+                    <p><span class="lang-es">Sin acceso a tu correo, nadie puede averiguar si existe una cuenta con él.</span><span class="lang-en">Without access to your email, nobody can find out whether an account exists for it.</span></p>
+                </li>
+                <li class="fact">
+                    <h3><span class="lang-es">En la Unión Europea</span><span class="lang-en">In the European Union</span></h3>
+                    <p><span class="lang-es">La base de datos de Truuser está alojada en la Unión Europea.</span><span class="lang-en">Truuser's database is hosted in the European Union.</span></p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section demo" id="demo" aria-labelledby="titulo-demo">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="titulo-demo"><span class="lang-es">Pruébalo</span><span class="lang-en">Try it</span></h2>
+                <p><span class="lang-es">Truuser está en fase de pruebas. Puedes ver cómo funciona en una plataforma de ejemplo o crear tu cuenta en el entorno de pruebas.</span><span class="lang-en">Truuser is in its testing phase. You can see it working on a sample platform or create your account in the test environment.</span></p>
+            </div>
+            <div class="demo-cards">
+                <article class="demo-card featured">
+                    <h3><span class="lang-es">Demo: Friendfake</span><span class="lang-en">Demo: Friendfake</span></h3>
+                    <p><span class="lang-es">Una red social de ejemplo que pide entrar con Truuser.</span><span class="lang-en">A sample social network that asks you to sign in with Truuser.</span></p>
+                    <ol>
+                        <li><span class="lang-es">Pulsa «Entrar con Truuser».</span><span class="lang-en">Tap “Sign in with Truuser”.</span></li>
+                        <li><span class="lang-es">Entra con tu correo y aprueba lo que pide.</span><span class="lang-en">Sign in with your email and approve what it asks for.</span></li>
+                        <li><span class="lang-es">Vuelve a Friendfake y mira qué datos ha recibido.</span><span class="lang-en">Return to Friendfake and see which data it received.</span></li>
+                    </ol>
+                    <a class="btn btn-primary" href="https://friendfake-demo.vercel.app/"><span class="lang-es">Abrir la demo</span><span class="lang-en">Open the demo</span></a>
+                </article>
+                <article class="demo-card">
+                    <h3><span class="lang-es">Entorno de pruebas</span><span class="lang-en">Test environment</span></h3>
+                    <p><span class="lang-es">Truuser tal como es hoy: crea tu cuenta, añade una passkey y revisa tus sesiones.</span><span class="lang-en">Truuser as it is today: create your account, add a passkey and review your sessions.</span></p>
+                    <p class="note"><span class="lang-es">Es un entorno de pruebas: las cuentas pueden borrarse en cualquier momento.</span><span class="lang-en">This is a test environment: accounts may be deleted at any time.</span></p>
+                    <a class="btn btn-secondary" href="https://pre.truuser.com/"><span class="lang-es">Ir a pre.truuser.com</span><span class="lang-en">Go to pre.truuser.com</span></a>
+                </article>
             </div>
         </div>
     </section>
 
-    <section class="section pricing" id="pricing">
+    <section class="section faq" id="preguntas" aria-labelledby="titulo-preguntas">
         <div class="container">
             <div class="section-header">
-                <h2><span class="lang-es">Precios transparentes</span><span class="lang-en">Transparent pricing</span></h2>
-                <p><span class="lang-es">Sin sorpresas. Paga solo por lo que usas.</span><span class="lang-en">No surprises. Pay only for what you use.</span></p>
-            </div>
-            <div class="pricing-cards">
-                <div class="pricing-card">
-                    <h3>Starter</h3>
-                    <p style="color:var(--color-text-light)"><span class="lang-es">Para startups y proyectos en crecimiento</span><span class="lang-en">For startups and growing projects</span></p>
-                    <div class="price">&#8364;0.50 <span class="lang-es">/ verificacion</span><span class="lang-en">/ verification</span></div>
-                    <p class="price-note"><span class="lang-es">Sin tarifa base mensual</span><span class="lang-en">No monthly base fee</span></p>
-                    <ul class="pricing-features">
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">Hasta 1,000 verificaciones/mes</span><span class="lang-en">Up to 1,000 verifications/month</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">API REST completa</span><span class="lang-en">Complete REST API</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">SDKs Web y Mobile</span><span class="lang-en">Web and Mobile SDKs</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">Soporte por email</span><span class="lang-en">Email support</span></li>
-                    </ul>
-                    <a href="mailto:hola@truuser.com" class="btn btn-secondary" style="width:100%"><span class="lang-es">Empezar gratis</span><span class="lang-en">Start free</span></a>
-                </div>
-                <div class="pricing-card featured">
-                    <h3>Enterprise</h3>
-                    <p style="color:var(--color-text-light)"><span class="lang-es">Para empresas con alto volumen</span><span class="lang-en">For high-volume companies</span></p>
-                    <div class="price"><span class="lang-es">Personalizado</span><span class="lang-en">Custom</span></div>
-                    <p class="price-note"><span class="lang-es">Descuentos por volumen</span><span class="lang-en">Volume discounts</span></p>
-                    <ul class="pricing-features">
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">Verificaciones ilimitadas</span><span class="lang-en">Unlimited verifications</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">SLAs garantizados</span><span class="lang-en">Guaranteed SLAs</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">Integracion OIDC/SSO</span><span class="lang-en">OIDC/SSO integration</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">Soporte dedicado 24/7</span><span class="lang-en">Dedicated 24/7 support</span></li>
-                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="lang-es">Onboarding personalizado</span><span class="lang-en">Custom onboarding</span></li>
-                    </ul>
-                    <a href="mailto:hola@truuser.com" class="btn btn-primary" style="width:100%"><span class="lang-es">Contactar ventas</span><span class="lang-en">Contact sales</span></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section faq" id="faq">
-        <div class="container">
-            <div class="section-header">
-                <h2><span class="lang-es">Preguntas frecuentes</span><span class="lang-en">Frequently asked questions</span></h2>
+                <h2 id="titulo-preguntas"><span class="lang-es">Preguntas frecuentes</span><span class="lang-en">Frequently asked questions</span></h2>
             </div>
             <div class="faq-list">
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span class="lang-es">Como protege Truuser mis datos personales?</span><span class="lang-en">How does Truuser protect my personal data?</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p class="lang-es">Truuser utiliza arquitectura zero-knowledge y cifrado de extremo a extremo. Tus documentos nunca salen de tu dispositivo. Las plataformas solo reciben tokens firmados con los atributos especificos que tu apruebas compartir.</p>
-                        <p class="lang-en">Truuser uses zero-knowledge architecture and end-to-end encryption. Your documents never leave your device. Platforms only receive signed tokens with the specific attributes you approve to share.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span class="lang-es">Que pasa si pierdo acceso a mi cuenta?</span><span class="lang-en">What happens if I lose access to my account?</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p class="lang-es">Truuser ofrece multiples metodos de recuperacion seguros, incluyendo verificacion biometrica y codigos de respaldo. Tu identidad verificada permanece intacta y puedes recuperar el acceso sin necesidad de volver a verificarte desde cero.</p>
-                        <p class="lang-en">Truuser offers multiple secure recovery methods, including biometric verification and backup codes. Your verified identity remains intact and you can recover access without needing to re-verify from scratch.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span class="lang-es">Cuanto tiempo tarda la integracion?</span><span class="lang-en">How long does integration take?</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p class="lang-es">La integracion basica con nuestros SDKs puede completarse en pocas horas. Para integraciones OIDC/SSO estandar, tipicamente se completa en 1-2 dias. Integraciones enterprise personalizadas pueden tomar 1-2 semanas dependiendo de la complejidad.</p>
-                        <p class="lang-en">Basic integration with our SDKs can be completed in a few hours. For standard OIDC/SSO integrations, it typically takes 1-2 days. Custom enterprise integrations may take 1-2 weeks depending on complexity.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span class="lang-es">Truuser funciona en todos los paises?</span><span class="lang-en">Does Truuser work in all countries?</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p class="lang-es">Truuser soporta documentos de identidad de mas de 190 paises. Nuestra tecnologia de verificacion reconoce pasaportes, DNIs y permisos de conducir de la mayoria de jurisdicciones.</p>
-                        <p class="lang-en">Truuser supports identity documents from over 190 countries. Our verification technology recognizes passports, national IDs, and driver's licenses from most jurisdictions.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question" onclick="toggleFaq(this)">
-                        <span class="lang-es">Que diferencia a Truuser de otros proveedores de KYC?</span><span class="lang-en">What makes Truuser different from other KYC providers?</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p class="lang-es">A diferencia de los proveedores tradicionales de KYC, Truuser es un wallet de identidad centrado en el usuario. Los usuarios se verifican una vez y reutilizan su identidad en multiples plataformas. Las plataformas no almacenan documentos, solo reciben atributos verificados.</p>
-                        <p class="lang-en">Unlike traditional KYC providers, Truuser is a user-centric identity wallet. Users verify once and reuse their identity across multiple platforms. Platforms don't store documents, they only receive verified attributes.</p>
-                    </div>
-                </div>
+                <details class="faq-item">
+                    <summary><span class="lang-es">¿Truuser guarda mi cara o mi documento?</span><span class="lang-en">Does Truuser keep my face or my ID document?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                    <p><span class="lang-es">Tu cara, no: la biometría pasa hacia el proveedor de verificación y no se guarda. Del documento se guardan, cifrados, los datos verificados (como tu nombre o tu fecha de nacimiento) para poder compartirlos cuando tú lo apruebes.</span><span class="lang-en">Not your face: biometrics pass through to the verification provider and are not stored. From your document, the verified data (such as your name or date of birth) is stored encrypted so it can be shared when you approve it.</span></p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="lang-es">¿Qué ve una plataforma cuando entro con Truuser?</span><span class="lang-en">What does a platform see when I sign in with Truuser?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                    <p><span class="lang-es">Solo los datos que aprobaste en la pantalla de consentimiento y un identificador que es distinto para cada plataforma. Si la plataforma no se ha dado de alta en Truuser, la pantalla te lo avisa.</span><span class="lang-en">Only the data you approved on the consent screen and an identifier that is different for each platform. If the platform has not registered with Truuser, the screen warns you.</span></p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="lang-es">¿Qué pasa si pierdo el móvil con mi passkey?</span><span class="lang-en">What if I lose the phone with my passkey?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                    <p><span class="lang-es">Entras con un código que te llega al correo, borras la passkey perdida y añades otra. Tu verificación sigue valiendo.</span><span class="lang-en">You sign in with a code sent to your email, remove the lost passkey and add a new one. Your verification still holds.</span></p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="lang-es">¿Cómo integro Truuser en mi plataforma?</span><span class="lang-en">How do I integrate Truuser into my platform?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                    <p><span class="lang-es">Publica tu documento de metadatos de cliente y usa cualquier biblioteca de OpenID Connect con el issuer de Truuser. Para pedir datos como «una persona, una cuenta», da de alta tu plataforma (POST /api/platforms): te enviamos un código al correo de contacto de tu documento. Si quieres ayuda o el SDK, escríbenos a info@truuser.com.</span><span class="lang-en">Publish your client metadata document and use any OpenID Connect library with Truuser's issuer. To ask for data such as “one person, one account”, register your platform (POST /api/platforms): we send a code to the contact email in your document. If you want help or the SDK, write to info@truuser.com.</span></p>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="lang-es">¿Ya está disponible?</span><span class="lang-en">Is it available yet?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                    <p><span class="lang-es">Truuser está en fase de pruebas en pre.truuser.com. Si quieres usarlo en tu plataforma cuando salga, escríbenos.</span><span class="lang-en">Truuser is in its testing phase at pre.truuser.com. If you want to use it on your platform when it launches, write to us.</span></p>
+                </details>
             </div>
         </div>
     </section>
 
-    <section class="cta-section">
+    <section class="cta-section" aria-labelledby="titulo-cta">
         <div class="container">
-            <h2><span class="lang-es">Listo para transformar tu verificacion de identidad?</span><span class="lang-en">Ready to transform your identity verification?</span></h2>
-            <p><span class="lang-es">Unete a las plataformas que ya confian en Truuser para ofrecer la mejor experiencia a sus usuarios.</span><span class="lang-en">Join the platforms that already trust Truuser to deliver the best experience to their users.</span></p>
+            <h2 id="titulo-cta"><span class="lang-es">¿Quieres Truuser en tu plataforma?</span><span class="lang-en">Want Truuser on your platform?</span></h2>
+            <p><span class="lang-es">Cuéntanos qué necesitas saber de tus usuarios y te decimos cómo pedirlo sin pedir de más.</span><span class="lang-en">Tell us what you need to know about your users and we will tell you how to ask for it without asking for more.</span></p>
             <div class="cta-buttons">
-                <a href="mailto:hola@truuser.com" class="btn btn-primary"><span class="lang-es">Solicitar demo</span><span class="lang-en">Request demo</span></a>
-                <a href="#" class="btn btn-secondary"><span class="lang-es">Ver documentacion</span><span class="lang-en">View documentation</span></a>
+                <a href="mailto:info@truuser.com" class="btn btn-primary"><span class="lang-es">Escríbenos</span><span class="lang-en">Write to us</span></a>
+                <a href="#demo" class="btn btn-secondary"><span class="lang-es">Ver la demo</span><span class="lang-en">See the demo</span></a>
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-grid">
-                                <div class="footer-brand">
-                                    <div style="font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:20px;display:flex;align-items:center;gap:10px;"><span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--color-brand);border-radius:8px;font-size:20px;">&#128274;</span> Truuser</div>
-                    <p><span class="lang-es">El wallet de identidad digital que devuelve el control a los usuarios y simplifica el compliance para las plataformas.</span><span class="lang-en">The digital identity wallet that empowers users and simplifies compliance for platforms.</span></p>
+                <div class="footer-brand">
+                    <img src="img/truuser.png" alt="Truuser" width="150" height="40" loading="lazy">
+                    <p><span class="lang-es">Proveedor de identidad verificada: entra en cada plataforma compartiendo solo lo que tú eliges.</span><span class="lang-en">Verified identity provider: sign in to each platform sharing only what you choose.</span></p>
                 </div>
-                <div class="footer-links">
-                    <h4><span class="lang-es">Producto</span><span class="lang-en">Product</span></h4>
+                <nav class="footer-links" aria-labelledby="pie-producto">
+                    <h2 id="pie-producto"><span class="lang-es">Producto</span><span class="lang-en">Product</span></h2>
                     <ul>
-                        <li><a href="#solution"><span class="lang-es">Solucion</span><span class="lang-en">Solution</span></a></li>
-                        <li><a href="#benefits"><span class="lang-es">Beneficios</span><span class="lang-en">Benefits</span></a></li>
-                        <li><a href="#pricing"><span class="lang-es">Precios</span><span class="lang-en">Pricing</span></a></li>
-                        <li><a href="#"><span class="lang-es">Documentacion</span><span class="lang-en">Documentation</span></a></li>
+                        <li><a href="#solucion"><span class="lang-es">Qué es</span><span class="lang-en">What it is</span></a></li>
+                        <li><a href="#como-funciona"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></a></li>
+                        <li><a href="#plataformas"><span class="lang-es">Para plataformas</span><span class="lang-en">For platforms</span></a></li>
+                        <li><a href="#preguntas"><span class="lang-es">Preguntas</span><span class="lang-en">FAQ</span></a></li>
                     </ul>
-                </div>
-                <div class="footer-links">
-                    <h4><span class="lang-es">Empresa</span><span class="lang-en">Company</span></h4>
+                </nav>
+                <nav class="footer-links" aria-labelledby="pie-probar">
+                    <h2 id="pie-probar"><span class="lang-es">Probar</span><span class="lang-en">Try</span></h2>
                     <ul>
-                        <li><a href="#"><span class="lang-es">Sobre nosotros</span><span class="lang-en">About us</span></a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#"><span class="lang-es">Carreras</span><span class="lang-en">Careers</span></a></li>
-                        <li><a href="mailto:hola@truuser.com"><span class="lang-es">Contacto</span><span class="lang-en">Contact</span></a></li>
+                        <li><a href="https://friendfake-demo.vercel.app/"><span class="lang-es">Demo Friendfake</span><span class="lang-en">Friendfake demo</span></a></li>
+                        <li><a href="https://pre.truuser.com/"><span class="lang-es">Entorno de pruebas</span><span class="lang-en">Test environment</span></a></li>
+                        <li><a href="mailto:info@truuser.com"><span class="lang-es">Contacto</span><span class="lang-en">Contact</span></a></li>
                     </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>Legal</h4>
+                </nav>
+                <nav class="footer-links" aria-labelledby="pie-legal">
+                    <h2 id="pie-legal">Legal</h2>
                     <ul>
-                        <li><a href="#"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a></li>
-                        <li><a href="#"><span class="lang-es">Terminos</span><span class="lang-en">Terms</span></a></li>
-                        <li><a href="#">Cookies</a></li>
-                        <li><a href="#"><span class="lang-es">Seguridad</span><span class="lang-en">Security</span></a></li>
+                        <li><a href="privacidad.html"><span class="lang-es">Privacidad</span><span class="lang-en">Privacy</span></a></li>
+                        <li><a href="privacidad.html#cookies">Cookies</a></li>
                     </ul>
-                </div>
+                </nav>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Truuser. <span class="lang-es">Todos los derechos reservados.</span><span class="lang-en">All rights reserved.</span></p>
-                <div class="footer-social">
-                    <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-                    <a href="#" aria-label="Twitter"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
-                    <a href="#" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
-                </div>
+                <p>© 2026 Truuser. <span class="lang-es">Todos los derechos reservados.</span><span class="lang-en">All rights reserved.</span></p>
             </div>
         </div>
     </footer>
 
-    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    <button class="scroll-top" id="scrollTop" type="button" onclick="scrollToTop()"><span class="visually-hidden lang-es">Volver arriba</span><span class="visually-hidden lang-en">Back to top</span>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg>
     </button>
 
     <script>
-        function toggleLanguage(){const b=document.body;const c=b.getAttribute('data-lang');b.setAttribute('data-lang',c==='es'?'en':'es');localStorage.setItem('truuser-lang',b.getAttribute('data-lang'))}
-        document.addEventListener('DOMContentLoaded',function(){const s=localStorage.getItem('truuser-lang');if(s)document.body.setAttribute('data-lang',s)});
-        function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('active')}
-        document.querySelectorAll('.mobile-menu a').forEach(l=>{l.addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('active'))});
-        function switchTab(t){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));event.target.classList.add('active');document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active')}
-        function toggleFaq(b){const i=b.parentElement;const a=i.classList.contains('active');document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('active'));if(!a)i.classList.add('active')}
-        function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
-        window.addEventListener('scroll',function(){const s=document.getElementById('scrollTop');if(window.pageYOffset>500)s.classList.add('visible');else s.classList.remove('visible')});
-        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const h=this.getAttribute('href');if(h!=='#'){e.preventDefault();const t=document.querySelector(h);if(t){const n=document.querySelector('.nav').offsetHeight;window.scrollTo({top:t.offsetTop-n,behavior:'smooth'})}}})});
+        function applyLanguage(l){document.body.setAttribute('data-lang',l);document.documentElement.lang=l}
+        function toggleLanguage(){const l=document.body.getAttribute('data-lang')==='es'?'en':'es';applyLanguage(l);localStorage.setItem('truuser-lang',l)}
+        (function(){const s=localStorage.getItem('truuser-lang');if(s==='es'||s==='en')applyLanguage(s)})();
+        function toggleMobileMenu(b){const m=document.getElementById('mobileMenu');const open=m.classList.toggle('active');b.setAttribute('aria-expanded',String(open))}
+        document.querySelectorAll('.mobile-menu a').forEach(function(l){l.addEventListener('click',function(){document.getElementById('mobileMenu').classList.remove('active');document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded','false')})});
+        function scrollToTop(){window.scrollTo({top:0});document.querySelector('.skip-link').focus()}
+        window.addEventListener('scroll',function(){document.getElementById('scrollTop').classList.toggle('visible',window.pageYOffset>500)});
     </script>
 </body>
 </html>
