@@ -320,7 +320,7 @@
                     <ul class="card-grid">
                         <li class="card">
                             <h3><span class="lang-es">Verificas una vez</span><span class="lang-en">Verify once</span></h3>
-                            <p><span class="lang-es">La misma verificación sirve en todas las plataformas que usan Truuser.</span><span class="lang-en">The same verification works on every platform that uses Truuser.</span></p>
+                            <p><span class="lang-es">La misma verificación sirve en todas las plataformas que usan Truuser, hasta que caduca tu documento.</span><span class="lang-en">The same verification works on every platform that uses Truuser, until your ID document expires.</span></p>
                         </li>
                         <li class="card">
                             <h3><span class="lang-es">Ves qué compartes</span><span class="lang-en">See what you share</span></h3>
@@ -345,7 +345,7 @@
                         </li>
                         <li class="card">
                             <h3><span class="lang-es">Una persona, una cuenta</span><span class="lang-en">One person, one account</span></h3>
-                            <p><span class="lang-es">Si lo pides, la misma persona llega siempre con el mismo identificador, aunque abra otra cuenta en Truuser.</span><span class="lang-en">If you ask for it, the same person always arrives with the same identifier, even with a new Truuser account.</span></p>
+                            <p><span class="lang-es">Si lo pides (con el alta de tu plataforma), una misma persona llega con el mismo identificador: no puede tener dos cuentas con el mismo documento y, si borra la suya y se verifica de nuevo en los 12 meses siguientes, lo conserva. Solo entran personas verificadas.</span><span class="lang-en">If you ask for it (with your platform's registration), the same person arrives with the same identifier: they cannot hold two accounts with the same ID document and, if they delete theirs and verify again within 12 months, they keep it. Only verified people can sign in.</span></p>
                         </li>
                         <li class="card">
                             <h3><span class="lang-es">Sin alta previa</span><span class="lang-en">No prior registration</span></h3>
@@ -353,7 +353,7 @@
                         </li>
                         <li class="card">
                             <h3><span class="lang-es">Datos revocables</span><span class="lang-en">Revocable data</span></h3>
-                            <p><span class="lang-es">Los tokens caducan y puedes comprobar en cualquier momento si un dato verificado sigue siendo válido.</span><span class="lang-en">Tokens expire and you can check at any time whether a verified claim is still valid.</span></p>
+                            <p><span class="lang-es">Los tokens caducan. Con el alta de tu plataforma recibes además un token de dato con lista de estado, para comprobar en cualquier momento si sigue siendo válido.</span><span class="lang-en">Tokens expire. With your platform's registration you also get a data token with a status list, to check at any time whether it is still valid.</span></p>
                         </li>
                     </ul>
                 </div>
@@ -365,7 +365,7 @@
         <div class="container">
             <div class="section-header">
                 <h2 id="titulo-como"><span class="lang-es">Cómo funciona</span><span class="lang-en">How it works</span></h2>
-                <p><span class="lang-es">Tres pasos, y los dos primeros solo se hacen una vez.</span><span class="lang-en">Three steps, and the first two are done only once.</span></p>
+                <p><span class="lang-es">Tres pasos, y los dos primeros solo se hacen una vez (salvo que tu documento caduque y tengas que verificarte de nuevo).</span><span class="lang-en">Three steps, and the first two are done only once (unless your ID document expires and you have to verify again).</span></p>
             </div>
             <ol class="steps">
                 <li class="step">
@@ -437,7 +437,7 @@
                             <div class="integration-option-icon" aria-hidden="true">&#128196;</div>
                             <div>
                                 <h3><span class="lang-es">Cliente por documento de metadatos</span><span class="lang-en">Client ID Metadata Document</span></h3>
-                                <p><span class="lang-es">Tu <code>client_id</code> es la URL de un JSON que publicas tú. El alta opcional quita el aviso de plataforma no conocida y da acceso a más datos.</span><span class="lang-en">Your <code>client_id</code> is the URL of a JSON you publish. Optional registration removes the unknown-platform notice and unlocks more data.</span></p>
+                                <p><span class="lang-es">Tu <code>client_id</code> es la URL de un JSON que publicas tú. El alta opcional quita el aviso de plataforma no conocida y añade el token de dato, «una persona, una cuenta», la renovación de sesión y el aviso de cierre de sesión. El número de documento solo llega a plataformas que Truuser ha revisado.</span><span class="lang-en">Your <code>client_id</code> is the URL of a JSON you publish. Optional registration removes the unknown-platform notice and adds the data token, “one person, one account”, session renewal and the sign-out notice. The document number only reaches platforms that Truuser has reviewed.</span></p>
                             </div>
                         </li>
                         <li class="integration-option">
@@ -493,8 +493,8 @@ isOver18(result); <span class="c">// true solo si la edad está verificada</span
             </div>
             <ul class="facts">
                 <li class="fact">
-                    <h3><span class="lang-es">Biometría solo de paso</span><span class="lang-en">Biometrics only in transit</span></h3>
-                    <p><span class="lang-es">Tu cara pasa por Truuser hacia el proveedor de verificación y no se guarda.</span><span class="lang-en">Your face passes through Truuser to the verification provider and is not stored.</span></p>
+                    <h3><span class="lang-es">Biometría sin guardar</span><span class="lang-en">Biometrics not stored</span></h3>
+                    <p><span class="lang-es">Tu cara va al proveedor de verificación: en parte a través de Truuser y en parte directamente desde tu navegador. Truuser no la guarda.</span><span class="lang-en">Your face goes to the verification provider: partly through Truuser and partly straight from your browser. Truuser does not store it.</span></p>
                 </li>
                 <li class="fact">
                     <h3><span class="lang-es">Edad calculada, no guardada</span><span class="lang-en">Age computed, not stored</span></h3>
@@ -545,7 +545,7 @@ isOver18(result); <span class="c">// true solo si la edad está verificada</span
             <div class="faq-list">
                 <details class="faq-item">
                     <summary><span class="lang-es">¿Truuser guarda mi cara o mi documento?</span><span class="lang-en">Does Truuser keep my face or my ID document?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-                    <p><span class="lang-es">Tu cara, no: la biometría pasa hacia el proveedor de verificación y no se guarda. Del documento se guardan, cifrados, los datos verificados (como tu nombre o tu fecha de nacimiento) para poder compartirlos cuando tú lo apruebes.</span><span class="lang-en">Not your face: biometrics pass through to the verification provider and are not stored. From your document, the verified data (such as your name or date of birth) is stored encrypted so it can be shared when you approve it.</span></p>
+                    <p><span class="lang-es">Tu cara, no: la biometría va al proveedor de verificación (en parte a través de Truuser y en parte directamente desde tu navegador) y Truuser no la guarda. Del documento se guardan, cifrados, los datos verificados (como tu nombre o tu fecha de nacimiento) para poder compartirlos cuando tú lo apruebes.</span><span class="lang-en">Not your face: biometrics go to the verification provider (partly through Truuser and partly straight from your browser) and Truuser does not store them. From your document, the verified data (such as your name or date of birth) is stored encrypted so it can be shared when you approve it.</span></p>
                 </details>
                 <details class="faq-item">
                     <summary><span class="lang-es">¿Qué ve una plataforma cuando entro con Truuser?</span><span class="lang-en">What does a platform see when I sign in with Truuser?</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
