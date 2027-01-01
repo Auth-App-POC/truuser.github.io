@@ -133,6 +133,7 @@
         .demo-card p{color:var(--color-text-light)}
         .demo-card ol{padding-left:20px;color:var(--color-text-light);display:flex;flex-direction:column;gap:6px}
         .demo-card .btn{margin-top:auto;align-self:flex-start}
+        .demo-card:only-child{grid-column:1/-1}
         .note{font-size:14px;color:var(--color-text-light);background:var(--color-bg-alt);border-left:4px solid var(--color-brand-dark);padding:10px 14px;border-radius:var(--radius-sm)}
         @media(min-width:768px){.demo-cards{grid-template-columns:repeat(2,1fr)}}
         .faq{background:var(--color-card)}
@@ -523,19 +524,9 @@ isOver18(result); <span class="c">// true solo si la edad está verificada</span
         <div class="container">
             <div class="section-header">
                 <h2 id="titulo-demo"><span class="lang-es">Pruébalo</span><span class="lang-en">Try it</span></h2>
-                <p><span class="lang-es">Truuser está en fase de pruebas. Puedes ver cómo funciona en una plataforma de ejemplo o crear tu cuenta en el entorno de pruebas.</span><span class="lang-en">Truuser is in its testing phase. You can see it working on a sample platform or create your account in the test environment.</span></p>
+                <p><span class="lang-es">Truuser está en fase de pruebas. Puedes crear tu cuenta en el entorno de pruebas.</span><span class="lang-en">Truuser is in its testing phase. You can create your account in the test environment.</span></p>
             </div>
             <div class="demo-cards">
-                <article class="demo-card featured">
-                    <h3><span class="lang-es">Demo: Friendfake</span><span class="lang-en">Demo: Friendfake</span></h3>
-                    <p><span class="lang-es">Una red social de ejemplo que pide entrar con Truuser.</span><span class="lang-en">A sample social network that asks you to sign in with Truuser.</span></p>
-                    <ol>
-                        <li><span class="lang-es">Pulsa «Entrar con Truuser».</span><span class="lang-en">Tap “Sign in with Truuser”.</span></li>
-                        <li><span class="lang-es">Entra con tu correo y aprueba lo que pide.</span><span class="lang-en">Sign in with your email and approve what it asks for.</span></li>
-                        <li><span class="lang-es">Vuelve a Friendfake y mira qué datos ha recibido.</span><span class="lang-en">Return to Friendfake and see which data it received.</span></li>
-                    </ol>
-                    <a class="btn btn-primary" href="https://friendfake-demo.vercel.app/"><span class="lang-es">Abrir la demo</span><span class="lang-en">Open the demo</span></a>
-                </article>
                 <article class="demo-card">
                     <h3><span class="lang-es">Entorno de pruebas</span><span class="lang-en">Test environment</span></h3>
                     <p><span class="lang-es">Truuser tal como es hoy: crea tu cuenta, añade una passkey y revisa tus sesiones.</span><span class="lang-en">Truuser as it is today: create your account, add a passkey and review your sessions.</span></p>
@@ -607,7 +598,6 @@ isOver18(result); <span class="c">// true solo si la edad está verificada</span
                 <nav class="footer-links" aria-labelledby="pie-probar">
                     <h2 id="pie-probar"><span class="lang-es">Probar</span><span class="lang-en">Try</span></h2>
                     <ul>
-                        <li><a href="https://friendfake-demo.vercel.app/"><span class="lang-es">Demo Friendfake</span><span class="lang-en">Friendfake demo</span></a></li>
                         <li><a href="https://pre.truuser.com/"><span class="lang-es">Entorno de pruebas</span><span class="lang-en">Test environment</span></a></li>
                         <li><a href="mailto:info@truuser.com"><span class="lang-es">Contacto</span><span class="lang-en">Contact</span></a></li>
                     </ul>
